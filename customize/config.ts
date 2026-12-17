@@ -9,6 +9,6 @@ export const config = {
     clientId: "432106992955-iki8od1lqnggqd5gc7oudsmgano2t363.apps.googleusercontent.com",
     appId: "432106992955",
     rankColumnHeader: "Rank",
-    scoreColumnHeader: "Score (optional)",
+    scoreColumnHeader: "Score",
   },
 } satisfies AppConfig;
