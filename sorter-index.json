@@ -1,0 +1,29 @@
+{
+  "sorters": [
+    {
+      "slug": "2026-top-ops",
+      "title": "2026 Top OPs Sorter",
+      "description": "Party rank sorter for the 2026 top anime openings.",
+      "tags": [
+        "2026 Top OPs"
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "title": "Minigamer42",
+      "indexUrl": "https://minigamer42.github.io/pr-sorter/",
+      "excludedSorterSlugs": [
+        "yorushika",
+        "princession",
+        "suara",
+        "yuuko-natsuyoshi"
+      ]
+    },
+    {
+      "title": "Shuuka",
+      "indexUrl": "https://shuukaa.github.io/pr-sorter/",
+      "excludedSorterSlugs": []
+    }
+  ]
+}
