@@ -44,7 +44,7 @@ export const songList = [
     {"id":41,"anime":"Kami no Shizuku","name":"\"Toumei\" by Novelbright","video":"https://naedist.animemusicquiz.com/n43zsi.webm","mp3":null},
     {"id":42,"anime":"Akane-banashi","name":"\"Hitotarashi\" by Keisuke Kuwata","video":"https://naedist.animemusicquiz.com/h6r7jl.webm","mp3":null},
     {"id":43,"anime":"Hell's Paradise Season 2","name":"\"Kasukana Hana\" by Tatsuya Kitani feat. BABYMETAL","video":"https://naedist.animemusicquiz.com/opna02ofo5s75j51.webm","mp3":null},
-    {"id":44,"anime":"Skeleton Knight in Another World Season 2","name":"\"Roman Kaidou, Osanpo-chuu\" by PelleK","video":"https://naedist.animemusicquiz.com/6m1qed.webm","mp3":null},
+    {"id":44,"anime":"Gaikotsu Kishi-sama, Tadaima Isekai e Odekakechuu II","name":"\"Roman Kaidou, Osanpo-chuu\" by PelleK","video":"https://naedist.animemusicquiz.com/6m1qed.webm","mp3":null},
     {"id":45,"anime":"The Beginning After the End Season 2","name":"\"Sayonara ja Nai Hou ga Ii\" by SIX LOUNGE","video":"https://naedist.animemusicquiz.com/w7qalp.webm","mp3":null},
     {"id":46,"anime":"Beyblade X: Bey Kingdom-hen","name":"\"Fearless\" by &TEAM","video":"https://naedist.animemusicquiz.com/pdiei6.webm","mp3":null},
     {"id":47,"anime":"Yomi no Tsugai","name":"\"back shot\" by Masanori Otoda","video":"https://naedist.animemusicquiz.com/f0gswj.webm","mp3":null},
