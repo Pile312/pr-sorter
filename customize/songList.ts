@@ -3,7 +3,7 @@ import type { Song } from "../src/songs";
 
 export const songList = [
   { id: 1, anime: "TENSONG · A HAPPY RAINY DAY", name: "A HAPPY RAINY DAY", video: "https://www.youtube.com/watch?v=5K74bKuUMz4" },
-  { id: 2, anime: "Pink Flag · LOST", name: "LOST", video: "https://www.youtube.com/results?search_query=Pink+Flag+Rhapsody+LOST+official+MV" },
+  { id: 2, anime: "Pink Flag · LOST", name: "LOST", video: "https://www.youtube.com/watch?v=HEvSWQMbRSY&list=OLAK5uy_k3Zltz579BuSQaMnC6_D2rd51vUQ3rw5U" },
   { id: 3, anime: "Aimer · Penny Rain", name: "Black Bird", video: "https://www.youtube.com/watch?v=dZhCKdKNAz8" },
   { id: 4, anime: "CHANMINA · LEGEND", name: "History", video: "https://www.youtube.com/watch?v=Be5bWdMAKss" },
   { id: 5, anime: "Xdinary Heroes · IMPULSE", name: "Love in dystopia", video: "https://www.youtube.com/watch?v=R34nQ-fldSE" },
