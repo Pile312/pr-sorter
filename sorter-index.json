@@ -10,12 +10,11 @@
     },
     {
       "slug": "music-sorter",
-      "title": "Test Sorter",
-      "description": "Party rank sorter for your custom list of songs.",
+      "title": "Music Sorter",
+      "description": "Rank these 50 songs head-to-head.",
       "tags": [
-        "Example"
-      ],
-      "deadline": "2026-06-05T21:59:00.000Z"
+        "Music"
+      ]
     }
   ],
   "externalSources": [
