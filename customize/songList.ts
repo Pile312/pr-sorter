@@ -40,7 +40,7 @@ export const songList = [
     {"id":37,"anime":"Odayaka Kizoku no Kyuuka no Susume.","name":"\"Gypso\" by Hikaru Makishima","video":"https://naedist.animemusicquiz.com/yksuhxvj7phcsnzc.webm","mp3":null},
     {"id":38,"anime":"Firefly Wedding","name":"\"Period\" by iri","video":"https://naedist.animemusicquiz.com/9f1scr.webm","mp3":null},
     {"id":39,"anime":"Seihantai na Kimi to Boku 2nd Season","name":"\"Nekojarashi\" by 7co","video":"https://nawdist.animemusicquiz.com/kio2ap.webm","mp3":null},
-    {"id":40,"anime":"Marronnier Oukoku no Shichinin no Kishi","name":"\"Sayonara wa Iwanai\" by yama","video":"https://naedist.animemusicquiz.com/qhd4vd.webm","mp3":null},
+    {"id":40,"anime":"Jujutsu Kaisen: Shimetsu Kaiyuu - Zenpen","name":"\"AIZO\" by King Gnu","video":"https://eudist.animemusicquiz.com/p8ybi9sl3xs0ojj6.webm","mp3":null},
     {"id":41,"anime":"Kami no Shizuku","name":"\"Toumei\" by Novelbright","video":"https://naedist.animemusicquiz.com/n43zsi.webm","mp3":null},
     {"id":42,"anime":"Akane-banashi","name":"\"Hitotarashi\" by Keisuke Kuwata","video":"https://naedist.animemusicquiz.com/h6r7jl.webm","mp3":null},
     {"id":43,"anime":"Hell's Paradise Season 2","name":"\"Kasukana Hana\" by Tatsuya Kitani feat. BABYMETAL","video":"https://naedist.animemusicquiz.com/opna02ofo5s75j51.webm","mp3":null},
