@@ -57,6 +57,6 @@ export const songList = [
     {"id":54,"anime":"One Piece","name":"\"Luminous\" by AiNA THE END","video":"https://naedist.animemusicquiz.com/evd8bv.webm","mp3":null},
     {"id":55,"anime":"Hell Teacher: Jigoku Sensei Nube","name":"\"ERASE\" by THE ORAL CIGARETTES","video":"https://naedist.animemusicquiz.com/x84qmf285xr85trt.webm","mp3":null},
     {"id":56,"anime":"Tenmaku no Jaadugar","name":"\"Stella\" by SEKAI NO OWARI","video":"https://naedist.animemusicquiz.com/i4kqhx.webm","mp3":null},
-    {"id":57,"anime":"Mezametara Saikyou Soubi to Uchuusen Mochi Datta node, Ikkodate Mezashite Youhei toshite Jiyuu ni Ikitai","name":"\"UNSTOPPABLE\" by FLOW","video":"https://eudist.animemusicquiz.com/z1mgy1.webm","mp3":null},
+    {"id":57,"anime":"DARK MOON: THE BLOOD ALTAR","name":"\"One In A Billion (Japanese Ver.)\" by ENHYPEN","video":"https://naedist.animemusicquiz.com/937plz9s0scuwjyu.webm","mp3":null},
     {"id":58,"anime":"Classroom of the Elite 4th Season: Second Year, First Semester","name":"\"MONSTER\" by Eir Aoi","video":"https://naedist.animemusicquiz.com/3cf5gb.webm","mp3":null}
 ] satisfies Song[];
