@@ -2,9 +2,9 @@ import type { AppConfig } from "../src/app/types";
 
 export const config = {
   localStoragePrefix: "2026-top-ops",
-  title: "2026 Top OPs Sorter",
-  description: "Party rank sorter for the 2026 top anime openings.",
-  tags: ["2026 Top OPs"],
+  title: "Swaft Top 50 Bangers 2026",
+  description: "Party rank sorter for Swaft's top 50 anime openings of 2026.",
+  tags: ["Swaft Top 50 Bangers 2026"],
   googleSheets: {
     clientId: "432106992955-iki8od1lqnggqd5gc7oudsmgano2t363.apps.googleusercontent.com",
     appId: "432106992955",
