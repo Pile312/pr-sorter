@@ -1,7 +1,7 @@
 import type { AppConfig } from "../src/app/types";
 
 export const config = {
-  localStoragePrefix: "2026-top-ops",
+  localStoragePrefix: "swaft-top-50-bangers-2026-v2",
   title: "Swaft Top 50 Bangers 2026",
   description: "Party rank sorter for Swaft's top 50 anime openings of 2026.",
   tags: ["Swaft Top 50 Bangers 2026"],
