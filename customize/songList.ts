@@ -2,15 +2,15 @@ import type { Song } from '../src/songs';
 
 export const songList = [
     {"id":1,"anime":"Hanazakari no Kimi-tachi e","name":"\"FLASHBULB\" by Omoinotake","video":"https://naedist.animemusicquiz.com/t02cpg.webm","mp3":null},
-    {"id":2,"anime":"Kore Kaite Shine","name":"\"Isho\" by Tatsuya Kitani","video":"https://naedist.animemusicquiz.com/ll8drz.webm","mp3":null},
+    {"id":2,"anime":"Baki-dou","name":"\"Furuboko\" by WANIMA","video":"https://eudist.animemusicquiz.com/dz5gwepsgy0zks8e.webm","mp3":null},
     {"id":3,"anime":"Fate/strange Fake","name":"\"BELONG\" by SawanoHiroyuki[nZk]:Yosh","video":"https://naedist.animemusicquiz.com/c7w5du9frc4c39kg.webm","mp3":null},
     {"id":4,"anime":"Romelia Senki","name":"\"Akatsuki ni Naru\" by Chogakusei","video":"https://naedist.animemusicquiz.com/8ey15f.webm","mp3":null},
     {"id":5,"anime":"Suikoden","name":"\"Kanashimi sae Otonabite\" by amazarashi","video":"https://naedist.animemusicquiz.com/clzjbl.webm","mp3":null},
     {"id":6,"anime":"Sentenced to Be a Hero","name":"\"Kill the Noise\" by SPYAIR","video":"https://naedist.animemusicquiz.com/t2jc4iipu1494n7g.webm","mp3":null},
     {"id":7,"anime":"Black Torch","name":"\"FREEZE ME UP\" by SiM","video":"https://naedist.animemusicquiz.com/w7zlfg.webm","mp3":null},
     {"id":8,"anime":"Tempal: Item no Chikara","name":"\"SATISFY\" by Re:name","video":"https://naedist.animemusicquiz.com/lchoh1.webm","mp3":null},
-    {"id":9,"anime":"Saikyou Degarashi Ouji no Anyaku Teii Arasoi","name":"\"Script\" by BUDDiiS","video":"https://naedist.animemusicquiz.com/i73cij.webm","mp3":null},
-    {"id":10,"anime":"Douse, Koishite Shimaunda. Season 2","name":"\"L to R\" by ME:I","video":"https://naedist.animemusicquiz.com/6okt4d3nih7tsar4.webm","mp3":null},
+    {"id":9,"anime":"Uchi no Otouto-domo ga Sumimasen","name":"\"Aikotoba\" by DISH//","video":"https://nawdist.animemusicquiz.com/fcwshi.webm","mp3":null},
+    {"id":10,"anime":"Ushiro no Shoumen Kamui-san","name":"\"Joubutsu Come true\" by ORCALAND","video":"https://nawdist.animemusicquiz.com/spb5fp.webm","mp3":null},
     {"id":11,"anime":"Kujima Utaeba Ie Hororo","name":"\"Komorebi-zaka\" by Galileo Galilei","video":"https://naedist.animemusicquiz.com/kndkjk.webm","mp3":null},
     {"id":12,"anime":"Juuou Bushin Dandivine","name":"\"Zankyou≠Blaster\" by Takanori Nishikawa","video":"https://naedist.animemusicquiz.com/ied1yf.webm","mp3":null},
     {"id":13,"anime":"Tsuihou Sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka suru.","name":"\"Ember Torch\" by sumika","video":"https://naedist.animemusicquiz.com/yozl4g.webm","mp3":null},
@@ -57,6 +57,6 @@ export const songList = [
     {"id":54,"anime":"One Piece","name":"\"Luminous\" by AiNA THE END","video":"https://naedist.animemusicquiz.com/evd8bv.webm","mp3":null},
     {"id":55,"anime":"Hell Teacher: Jigoku Sensei Nube","name":"\"ERASE\" by THE ORAL CIGARETTES","video":"https://naedist.animemusicquiz.com/x84qmf285xr85trt.webm","mp3":null},
     {"id":56,"anime":"Tenmaku no Jaadugar","name":"\"Stella\" by SEKAI NO OWARI","video":"https://naedist.animemusicquiz.com/i4kqhx.webm","mp3":null},
-    {"id":57,"anime":"DARK MOON: THE BLOOD ALTAR","name":"\"One In A Billion (Japanese Ver.)\" by ENHYPEN","video":"https://naedist.animemusicquiz.com/937plz9s0scuwjyu.webm","mp3":null},
-    {"id":58,"anime":"Classroom of the Elite 4th Season: Second Year, First Semester","name":"\"MONSTER\" by Eir Aoi","video":"https://naedist.animemusicquiz.com/3cf5gb.webm","mp3":null},
+    {"id":57,"anime":"Mezametara Saikyou Soubi to Uchuusen Mochi Datta node, Ikkodate Mezashite Youhei toshite Jiyuu ni Ikitai","name":"\"UNSTOPPABLE\" by FLOW","video":"https://eudist.animemusicquiz.com/z1mgy1.webm","mp3":null},
+    {"id":58,"anime":"Classroom of the Elite 4th Season: Second Year, First Semester","name":"\"MONSTER\" by Eir Aoi","video":"https://naedist.animemusicquiz.com/3cf5gb.webm","mp3":null}
 ] satisfies Song[];
