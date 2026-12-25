@@ -1,3 +1,32 @@
 :root {
   --background-image: url("https://images3.alphacoders.com/132/1322308.jpeg");
 }
+
+
+/* Compact YouTube player layout for the 50 Pile Bangers mini-player edition.
+   YouTube video remains visible inside its official embedded player. */
+.music-card [data-slot="media"] {
+  height: 220px !important;
+  padding-top: 26px !important;
+}
+
+.music-card .youtube-player {
+  width: min(100%, 360px) !important;
+  height: 200px !important;
+  margin: 0 auto !important;
+}
+
+.music-card .youtube-player iframe {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+@media (max-width: 700px) {
+  .music-card [data-slot="media"] {
+    height: 200px !important;
+  }
+
+  .music-card .youtube-player {
+    height: 180px !important;
+  }
+}
