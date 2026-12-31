@@ -1,3 +1,7 @@
 :root {
   --background-image: url("https://images3.alphacoders.com/132/1322308.jpeg");
 }
+
+/* The Gauntlet uses metadata-only matchups. */
+.music-card [data-slot="media"] > div:first-child { display:grid; place-items:center; height:100%; color:rgba(252,255,239,.78); font-size:1.8vh; }
+.music-card [data-slot="media"] .media-remount-button { display:none; }
