@@ -9,6 +9,7 @@ export type SongData = {
     video?: string | null;
     mp3?: string | null;
     full?: string | null;
+    referenceUrl?: string | null;
 };
 
 type SongTupleForTypes<SongTypes extends readonly string[]> = {

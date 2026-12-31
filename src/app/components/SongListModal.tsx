@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { ReferenceUrl } from './ReferenceUrl';
 import { visibleUrl } from '../../media/internal/urls';
 import { type SortState } from '../../sorter';
 import {
@@ -287,12 +288,14 @@ function SongLinks({song}: { song: ResolvedSongEntry }) {
         ].filter((link): link is { label: string; href: string } => Boolean(link.href)),
     );
 
-    if (links.length === 0) {
+    const references = songEntrySongs(song).flatMap((entry) => entry.referenceUrl ? [entry.referenceUrl] : []);
+    if (links.length === 0 && references.length === 0) {
         return <span className="song-list-links__empty">No link</span>;
     }
 
     return (
         <div className="song-list-links">
+            {references.map((url) => <ReferenceUrl key={url} url={url} compact/>)}
             {links.map((link) => (
                 <a key={`${link.label}-${link.href}`} href={visibleUrl(link.href)} target="_blank" rel="noreferrer">
                     {link.label}

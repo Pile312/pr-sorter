@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Media } from '../../media';
+import { ReferenceUrl } from './ReferenceUrl';
 import type { CurrentSongSortInfo, SortChoice } from '../../sorter';
 import type { ResolvedSong } from '../../songs';
 import type { Settings } from '../types';
@@ -50,6 +51,7 @@ export function SongCard({
     return (
         <div className={`music-card${scoreEnabled ? ' music-card--scored' : ''}${compact ? ' music-card--compact' : ''}${playing ? ' music-card--playing' : ''}`}>
             <div data-slot="media">
+                {song.referenceUrl ? <ReferenceUrl url={song.referenceUrl}/> : <>
                 <Media
                     key={`${song.id}:${settings.mediaFormat}:${settings.region}:${autoPlayKey}:${mediaRemountKey}`}
                     song={song}
@@ -79,6 +81,7 @@ export function SongCard({
                 >
                     &#8635;
                 </button>
+                </>}
             </div>
             <div className="anime" title={song.anime}>
                 <span className="anime__text">{song.anime}</span>
