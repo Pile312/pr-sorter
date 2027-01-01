@@ -1,30 +1,411 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="og:site_name" content="Pile 256 Anime Songs">
+<meta name="og:description" content="Party rank sorter for Pile's 256 anime songs.">
 <title>Pile 256 Anime Songs</title>
 <style>
-:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f4f4f7;background:#101116;--panel:#1b1d26;--muted:#a1a5b8;--line:#323543;--accent:#8d9cfa}
-*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer;min-height:42px;padding:10px 15px;border:1px solid var(--line);border-radius:10px;color:#f4f4f7;background:#252834;transition:.15s}button:hover{background:#35384a;border-color:#777e9a}button:focus-visible{outline:3px solid #8d9cfa;outline-offset:3px}button:disabled{opacity:.42;cursor:not-allowed}a{color:#bac4ff}button.primary{background:#7d8df4;color:#111421;border-color:#a5afff;font-weight:750}button.primary:hover{background:#a0acff}
-header{border-bottom:1px solid var(--line);background:#171920;padding:16px 24px}header .inner{max-width:1260px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px}header strong{font-size:16px;letter-spacing:.02em}header .small{color:var(--muted);font-size:13px}
-main{width:min(1260px,calc(100% - 40px));margin:36px auto 64px}h1{font-size:clamp(27px,4vw,43px);letter-spacing:-.04em;line-height:1.08;margin:0 0 10px}h2{margin:0;font-size:20px}p{line-height:1.5;color:var(--muted);margin:8px 0}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}.actions{display:flex;gap:8px;flex-wrap:wrap}.progress{margin:24px 0 20px;padding:15px 18px;background:var(--panel);border:1px solid var(--line);border-radius:14px}.progress-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.progress-row .muted{color:var(--muted);font-size:13px}.track{height:8px;border-radius:15px;overflow:hidden;background:#303343;margin-top:13px}.bar{height:100%;background:linear-gradient(90deg,#7384ed,#b8b1ff);width:0;transition:width .2s}.duel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.card{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--panel);display:flex;flex-direction:column;min-width:0}.art{aspect-ratio:16/9;background:linear-gradient(140deg,#222d4e,#141720 60%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.card:nth-child(2) .art{background:linear-gradient(140deg,#3b294b,#171820 60%)}.art video{width:100%;height:100%;object-fit:contain;background:#0a0a0d}.art audio{width:90%;position:absolute;bottom:28px}.music-icon{color:#b1bafa;font-size:64px;line-height:1}.music-hint{text-align:center;color:#b5bad0;font-size:13px;max-width:210px;margin-top:9px}.label{font-size:12px;color:#b0baff;font-weight:bold;letter-spacing:.08em;text-transform:uppercase}.badge{position:absolute;top:14px;left:14px;border:1px solid #ffffff24;background:#141720cc;padding:6px 10px;border-radius:7px;color:#c4caff;font-size:12px;font-weight:700}.detail{padding:19px 20px;flex:1;display:flex;flex-direction:column;gap:8px}.song{font-size:clamp(20px,3vw,27px);font-weight:750;letter-spacing:-.025em;overflow-wrap:anywhere}.artist{color:#dddff2;font-weight:600}.anime{font-size:15px;color:#a7abc0;overflow-wrap:anywhere}.media-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:14px}.media-actions button{font-size:13px;min-height:38px}.choose{margin-top:7px;width:100%;min-height:53px}.bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--muted)}.hint{color:var(--muted);font-size:13px}.panel{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:20px;margin-top:18px}.notice{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.notice p{font-size:13px;margin:3px 0}.results-wrap{overflow:auto;max-height:68vh;margin-top:16px}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}th{position:sticky;top:0;background:#222532;color:#b7bbd0;font-weight:600}td,th{padding:12px 10px;border-bottom:1px solid var(--line)}td:first-child{font-size:18px;font-weight:750;color:#bfc8ff}td:last-child{color:var(--muted)}.hidden{display:none!important}#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:5;background:#32374a;border:1px solid #737ca0;padding:12px 18px;border-radius:10px;box-shadow:0 10px 28px #0007;text-align:center;max-width:90%;font-size:14px}.empty{color:var(--muted);font-size:13px;line-height:1.4}
-@media(max-width:700px){main{width:calc(100% - 24px);margin-top:24px}header{padding:13px 14px}.duel{gap:10px}.detail{padding:12px 10px}.art{aspect-ratio:1/1}.music-icon{font-size:40px}.music-hint{font-size:11px;padding:0 6px}.song{font-size:19px}.artist,.anime{font-size:13px}.media-actions{display:block}.media-actions button{width:100%;margin-bottom:5px;padding:7px}.choose{font-size:13px;padding:9px}.badge{top:8px;left:8px}.progress{padding:12px}.panel{padding:14px}header .small{display:none}.actions button{font-size:12px}.bottom{align-items:flex-start}}
+body {
+  font-family: Arial, sans-serif;
+  background-image: url("https://images3.alphacoders.com/132/1322308.jpeg");
+  background-color: #f4f4f9;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  margin: 0;
+  padding: 0;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(20, 30, 60, 0.9);
+  color: white;
+  padding: 30px;
+  width: 400px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+.option-group {
+  margin: 20px 0;
+  text-align: left;
+}
+
+.option-group p {
+  font-size: 18px;
+  font-weight: bold;
+  color: #ddd;
+  margin-bottom: 10px;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.option-button {
+  display: inline-block;
+  margin: 5px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  background: #1e3a8a;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.option-button.active {
+  background: #2d6a4f;
+  color: #ffffff;
+  font-weight: bold;
+  box-shadow: 0 0 8px rgba(45, 106, 79, 0.7);
+}
+
+.option-button:hover {
+  background: #3b5998;
+}
+
+.close-button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #7e0000;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.close-button:hover {
+  background: #a14444;
+}
+
+.main-page {
+  height: 100vh;
+  width: 100vw;
+  align-content: center;
+}
+
+.title {
+  height: 7%;
+  max-width: 70%;
+  font-size: 3vh;
+  max-lines: 2;
+  padding: 20px;
+  color: #f0fff2;
+  align-content: center;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.button-container {
+  height: 5%;
+  box-sizing: border-box;
+  text-align: center;
+  display: flex;
+  padding: 20px;
+  justify-content: center;
+  flex-direction: row;
+  align-items: center;
+}
+
+.basic-button {
+  background-color: #40ab47a6;
+  color: #e5e5e5;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 2vh;
+  padding: 10px 15px;
+  height: 2em;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.basic-button:hover {
+  background-color: #45a049;
+}
+
+.copy-button {
+  background-color: #40ab47a6;
+  color: #e5e5e5;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 2vh;
+  width: 15%;
+  height: 2em;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.copy-button:hover {
+  background-color: #45a049;
+}
+
+.duel-container {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  padding-left: 10%;
+  padding-right: 10%;
+  height: 75%;
+  box-sizing: border-box;
+}
+
+.music-card {
+  padding: 20px;
+  width: 48%;
+  background: rgba(0, 26, 63, 0.6); /* Updated background with opacity */
+  text-align: center;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+  backdrop-filter: blur(3px); /* Add blur effect for glassmorphism */
+}
+
+.music-card .anime {
+  align-content: center;
+  font-size: 2.2vh;
+  color: #a0ffac;
+  height: 10%;
+}
+
+.music-card .song {
+  align-content: center;
+  font-size: 2vh;
+  color: #fcffef;
+  height: 10%;
+}
+
+.music-card button {
+  padding: 10px;
+  background-color: #40ab47a6;
+  color: #e5e5e5;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 2.5vh;
+  height: 10%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.music-card button:hover {
+  background-color: #45a049;
+}
+
+.music-card video,
+.music-card iframe,
+.music-card audio {
+  width: 100%;
+  height: 70%;
+  border-radius: 8px;
+}
+
+.music-card audio {
+  width: 70%;
+  height: 70%;
+  border-radius: 8px;
+}
+
+.progress {
+  padding: 10px;
+  height: 10%;
+  width: 60%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto;
+  background: rgba(0, 26, 63, 0.5);
+  border-radius: 10px;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(3px);
+}
+
+.progressbattle {
+  height: 50%;
+  border-radius: 8px;
+  font-size: 3vh;
+  box-sizing: border-box;
+  color: #f0fff2;
+}
+
+.progress-container {
+  width: 100%;
+  height: 50%;
+  background-color: #a9a9a9;
+  border-radius: 10px;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #7f9bff, #2975ff);
+  border-radius: 10px;
+  transition: width 0.3s ease-in-out;
+}
+
+.table-container {
+  width: 100%;
+  max-height: 100%;
+  /* Hauteur maximale du conteneur du tableau */
+  overflow-y: auto;
+  /* Scroll vertical si nécessaire */
+  background-color: rgba(0, 0, 50, 0.7);
+  /* Fond bleu foncé transparent */
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #fff;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background-color: #003366;
+}
+
+tr:nth-child(even) {
+  background-color: rgba(0, 0, 50, 0.5);
+  /* Lignes alternées légèrement transparentes */
+}
+
+tr:hover {
+  background-color: rgba(0, 0, 50, 0.8);
+  /* Fond bleu foncé au survol */
+}
+
+td {
+  white-space: nowrap;
+  /* Empêche le texte de se casser en ligne */
+  overflow: hidden;
+  /* Cache le texte qui dépasse */
+  text-overflow: ellipsis;
+  /* Ajoute "..." lorsque le texte est trop long */
+  max-width: 200px;
+  /* Limite la largeur pour forcer le texte à se tronquer */
+}
+
+table th,
+table td {
+  text-overflow: ellipsis;
+}
+/* Responsive adjustments and local-file controls for this customized template. */
+*{box-sizing:border-box}
+body{background-color:#102041;background-image:linear-gradient(145deg,rgba(8,20,47,.4),rgba(7,18,42,.35)),url("https://images3.alphacoders.com/132/1322308.jpeg")}
+.main-page{height:auto;min-height:100dvh;width:100%;padding:18px 0 25px;display:flex;flex-direction:column;justify-content:center}
+.title{height:auto;max-width:90%;font-size:clamp(19px,3vh,32px);padding:12px 20px;color:#f0fff2;text-shadow:0 1px 4px #05142d;line-height:1.4}
+.site-title{font-size:clamp(20px,3.5vh,38px);font-weight:700;text-align:center;color:#f0fff2;margin:0 auto 10px;text-shadow:0 2px 7px #071733}
+.button-container{height:auto;padding:10px;gap:10px;flex-wrap:wrap}
+.basic-button,.copy-button{width:auto;height:auto;min-height:39px;font-size:clamp(14px,2vh,19px);margin:0;padding:9px 16px;white-space:normal;background-color:rgba(64,171,71,.83);font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible{outline:3px solid #c5ddff;outline-offset:3px}
+.duel-container{height:auto;min-height:0;gap:20px;padding:20px 10%;align-items:stretch}
+.duel-container:empty{display:none}
+.music-card{width:50%;min-width:0;display:flex;flex-direction:column;align-items:center;gap:11px;padding:18px;background:rgba(0,26,63,.76)}
+.media-frame{width:100%;aspect-ratio:16/9;min-height:120px;display:flex;align-items:center;justify-content:center;position:relative;background:rgba(0,0,20,.4);border-radius:8px;overflow:hidden}
+.media-inner{padding:12px;display:flex;flex-direction:column;align-items:center;gap:12px;color:#dbe9ff;text-align:center;font-size:14px}
+.media-icon{font-size:clamp(24px,5vw,48px);color:#a0ffac}
+.music-card video,.music-card iframe{height:100%;width:100%;object-fit:contain}
+.music-card audio{width:88%;height:auto;max-height:70px}
+.music-card .anime,.music-card .song{height:auto;min-height:2.4em;line-height:1.3;display:flex;align-items:center;justify-content:center;text-wrap:balance;overflow-wrap:anywhere;padding:1px 0}
+.music-card .anime{font-size:clamp(15px,2.3vh,23px)}
+.music-card .song{font-size:clamp(14px,2.1vh,21px)}
+.music-card .media-actions{width:100%;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:auto}
+.music-card .media-actions button{width:auto;height:auto;font-size:13px;padding:7px 10px;background:rgba(30,58,138,.88);min-height:34px}
+.music-card .pick-button{height:auto;min-height:45px;font-size:clamp(17px,2.5vh,24px);font-weight:700;margin-top:4px;background:rgba(64,171,71,.83)}
+.progress{height:auto;min-height:68px;width:min(60%,850px);padding:10px 15px;background:rgba(0,26,63,.75)}
+.progressbattle{height:auto;font-size:clamp(18px,2.8vh,27px);margin-bottom:8px;text-shadow:0 1px 3px #00152a}
+.progress-container{height:15px;min-height:15px}
+.progress-bar{height:100%}
+.modal{width:min(440px,calc(100% - 32px));max-height:90dvh;overflow-y:auto}
+.option-group p{display:block;margin:0 0 6px}
+.option-group .small{font-size:13px;color:#d2dbea;line-height:1.5;margin:6px 0;font-weight:normal}
+.option-button{margin:4px;padding:10px 14px}
+.table-container{max-height:62vh}
+th,td{white-space:normal;overflow-wrap:anywhere;max-width:none}
+th{position:sticky;top:0}
+.controls-hint{color:#e8f0ff;text-align:center;font-size:13px;text-shadow:0 1px 3px #071426;margin:10px auto 0}
+.credits{font-size:12px;color:#d6e1f1;text-align:center;text-shadow:0 1px 3px #071426;margin:14px auto 0}.credits a{color:#d6e1f1}
+#toast{background:#142442ef;color:white;border:1px solid #7797bd;padding:12px 18px;border-radius:8px;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:1001;font-size:14px;max-width:90%;text-align:center}
+[hidden]{display:none!important}
+@media(max-width:720px){.main-page{padding:10px 0 18px;min-height:100dvh}.duel-container{padding:14px 8px;gap:9px}.music-card{padding:8px;gap:7px}.media-frame{aspect-ratio:1/1;min-height:105px}.media-inner{padding:7px;font-size:11px}.music-card .anime,.music-card .song{min-height:0;font-size:13px}.music-card .media-actions{gap:5px}.music-card .media-actions button{width:100%;padding:7px 3px;font-size:11px}.music-card .pick-button{font-size:17px}.progress{width:90%}.button-container{gap:8px;padding:6px}.basic-button,.copy-button{font-size:14px;padding:9px 12px}.title{font-size:19px;padding:10px 6px}th,td{padding:9px 7px;font-size:12px}}
 </style>
 </head>
 <body>
-<header><div class="inner"><strong>Pile · Song Sorter</strong><span class="small">Personal ranking</span></div></header>
-<main>
-<div class="top"><div><h1>Pile 256 Anime Songs</h1><p>Choose the song you prefer in each matchup.</p></div><div class="actions"><button id="undo">↶ Undo</button><button id="save">Save backup</button><button id="load">Load backup</button><button id="reset">Restart</button></div></div>
-<div class="progress"><div class="progress-row"><strong id="stage"></strong><span class="muted" id="status"></span></div><div class="track" role="progressbar" aria-label="Sorting progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar" id="bar"></div></div></div>
-<div class="duel" id="duel"></div>
-<div id="sortControls" class="bottom"><span>Keyboard: ← / → to choose · Backspace to undo</span><span id="persist">Progress saves automatically on this device.</span></div>
-<div id="mediaPanel" class="panel notice"><div><strong>Local media</strong><p>Attach your audio or video files to compare from the same page. Files stay on this device.</p><p id="mediaCount">0 files matched.</p></div><button id="bulk">Add media files</button></div>
-<div id="results" class="panel hidden"><div class="notice"><div><h2>Your ranking</h2><p>All 256 songs, from your favorite to least favorite.</p></div><div class="actions"><button id="download">Export CSV</button><button id="copyRanks">Copy ranking</button></div></div><div class="results-wrap"><table><thead><tr><th>Rank</th><th>Song</th><th>Artist</th><th>Anime</th></tr></thead><tbody id="rankRows"></tbody></table></div></div>
-<input type="file" id="bulkFiles" multiple accept="audio/*,video/*,.webm,.mp3,.mp4,.ogg,.m4a,.wav,.flac,.aac" hidden><input type="file" id="backupFile" accept=".json,application/json" hidden><div id="toast" role="status" hidden></div>
-</main>
+<div class="modal-overlay" id="modalOverlay"></div>
+<div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-label="Settings">
+  <h2>Settings</h2>
+  <div class="option-group"><p>Format:</p>
+    <button class="option-button active" id="videoOpt">Video</button>
+    <button class="option-button" id="audioOpt">Audio</button>
+  </div>
+  <div class="option-group"><p>Local media:</p>
+    <p class="small">Media files stay on your device. Select files named using the song IDs or original source filenames, or attach a file to an individual song.</p>
+    <button class="option-button" id="bulk">Add media files</button>
+    <span class="small" id="mediaCount">0 / 256 files matched.</span>
+  </div>
+  <div class="option-group"><p>Ranking backup:</p>
+    <button class="option-button" id="save">Save backup</button>
+    <button class="option-button" id="loadBackup">Load backup</button>
+  </div>
+  <button class="close-button" id="closeSettings">Close</button>
+</div>
+<div id="main" class="main-page">
+  <h1 class="site-title">Pile 256 Anime Songs</h1>
+  <div class="title" id="title">Press "Start" to begin sorting.</div>
+  <div id="buttons" class="button-container">
+    <button id="settings" class="basic-button">Settings</button>
+    <button id="start" class="basic-button">Start</button>
+    <button id="load" class="basic-button" hidden>Continue</button>
+    <button id="undo" class="basic-button" hidden>Undo</button>
+    <button id="menu" class="basic-button" hidden>Menu</button>
+    <button id="copyRanks" class="copy-button" hidden>Copy ranks to clipboard</button>
+    <button id="copyResults" class="copy-button" hidden>Copy sorted results</button>
+    <button id="csv" class="copy-button" hidden>Export CSV</button>
+  </div>
+  <div id="duel" class="duel-container"></div>
+  <div class="progress" id="progress" hidden>
+    <span class="progressbattle" id="battle"></span>
+    <div class="progress-container" role="progressbar" aria-label="Sorting progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-bar" id="progressBar"></div></div>
+  </div>
+  <p class="controls-hint" id="hint" hidden>← / → to choose · Backspace to undo · Progress saves automatically.</p>
+  <div class="credits">Based on the <a href="https://github.com/amq-tutti/template-pr" target="_blank" rel="noopener noreferrer">AMQ Tutti Party Ranking Sorter template</a>.</div>
+  <input type="file" id="bulkFiles" multiple accept="audio/*,video/*,.webm,.mp3,.mp4,.ogg,.m4a,.wav,.flac,.aac" hidden>
+  <input type="file" id="backupFile" accept=".json,application/json" hidden>
+  <div id="toast" role="status" hidden></div>
+</div>
 <script>
+
 const SONGS=[{"id":1,"anime":"Wind Breaker Season 2","title":"BOYZ","artist":"SixTONES","reference":"https://naedist.animemusicquiz.com/fxvhp9.webm"},{"id":2,"anime":"Sakamoto Days","title":"Somebody help us","artist":"Vaundy","reference":"https://naedist.animemusicquiz.com/ubue3u.webm"},{"id":3,"anime":"Trigun Stampede","title":"TOMBI","artist":"Kvi Baba","reference":"https://naedist.animemusicquiz.com/tpcctj.webm"},{"id":4,"anime":"Hanma Baki: Son of Ogre 2nd Season","title":"Salvia","artist":"BE:FIRST","reference":"https://naedist.animemusicquiz.com/hyvh2e.webm"},{"id":5,"anime":"Dorohedoro Season 2","title":"Zettai MUST Danmen","artist":"(K)NoW_NAME:Ayaka Tachibana","reference":"https://naedist.animemusicquiz.com/iknsa9.webm"},{"id":6,"anime":"Ningen Fushin no Boukensha-tachi ga Sekai wo Sukuu You desu","title":"Never Fear","artist":"Mao Abe","reference":"https://naedist.animemusicquiz.com/2pe6yo.webm"},{"id":7,"anime":"Tensei shitara Slime Datta Ken 3rd Season","title":"Miracle soup","artist":"MindaRyn","reference":"https://naedist.animemusicquiz.com/q3j4qf.webm"},{"id":8,"anime":"Yubisaki to Renren","title":"Yuki no Ne","artist":"Novelbright","reference":"https://naedist.animemusicquiz.com/d9db1h.webm"},{"id":9,"anime":"Sora wa Akai Kawa no Hotori","title":"Reunion","artist":"Miisha Shimizu","reference":"https://naedist.animemusicquiz.com/d5lnjv.webm"},{"id":10,"anime":"Duel Masters Win","title":"Step Up","artist":"ONE N' ONLY","reference":"https://naedist.animemusicquiz.com/jf7gvb.webm"},{"id":11,"anime":"Hazurewaku no \"Joutai Ijou Skill\" de Saikyou ni Natta Ore ga Subete wo Juurin Suru made","title":"Hazure","artist":"Chogakusei","reference":"https://naedist.animemusicquiz.com/pntjp6.webm"},{"id":12,"anime":"One Piece","title":"CARMINE","artist":"ELLEGARDEN","reference":"https://naedist.animemusicquiz.com/cpk6za7n0ir1nx3y.webm"},{"id":13,"anime":"Hoshi no Samidare","title":"Reflexion","artist":"SpendyMily","reference":"https://naedist.animemusicquiz.com/2p1cab.webm"},{"id":14,"anime":"Kanchigai no Atelier Meister: Eiyuu Party no Moto Zatsuyou-gakari ga, Jitsu wa Sentou Igai ga SSS Rank Datta to Iu Yoku Aru Hanashi","title":"Haru ni Kiete","artist":"LOT SPiRiTS","reference":"https://naedist.animemusicquiz.com/t57yg7.webm"},{"id":15,"anime":"Beyblade X","title":"Stay Gold","artist":"Jax Jones, Ado","reference":"https://naedist.animemusicquiz.com/jik3k0.webm"},{"id":16,"anime":"Code Geass: Dakkan no Rozé","title":"Running In My Head","artist":"MIYAVI","reference":"https://naedist.animemusicquiz.com/osxxxu.webm"},{"id":17,"anime":"Yuusha-kei ni Shosu: Choubatsu Yuusha 9004-tai Keimu Kiroku","title":"Kill the Noise","artist":"SPYAIR","reference":"https://naedist.animemusicquiz.com/t2jc4iipu1494n7g.webm"},{"id":18,"anime":"Birdie Wing: Golf Girls' Story","title":"Yodaka","artist":"Tsukuyomi","reference":"https://naedist.animemusicquiz.com/izmlj6.webm"},{"id":19,"anime":"Ookami to Koushinryou: Merchant Meets the Wise Wolf","title":"Sign","artist":"Aimer","reference":"https://naedist.animemusicquiz.com/6t38ab.webm"},{"id":20,"anime":"Onmyou Kaiten Re:verse","title":"CRY OUT CRY OVER","artist":"Who-ya Extended","reference":"https://naedist.animemusicquiz.com/6ur4dseo01e7gzn7.webm"},{"id":21,"anime":"Isekai no Sata wa Shachiku Shidai","title":"Magic","artist":"kobore","reference":"https://naedist.animemusicquiz.com/rwbtsic12rfxaw5z.webm"},{"id":22,"anime":"Jigoku Sensei Nube (2025) Part 2","title":"ERASE","artist":"THE ORAL CIGARETTES","reference":"https://naedist.animemusicquiz.com/x84qmf285xr85trt.webm"},{"id":23,"anime":"Dog Signal","title":"Setsugetsu Fuuka","artist":"Yuu Takahashi","reference":"https://naedist.animemusicquiz.com/rijgms.webm"},{"id":24,"anime":"Love All Play","title":"Kaze no Naka","artist":"Rei Yasuda","reference":"https://naedist.animemusicquiz.com/io5pgr.webm"},{"id":25,"anime":"Ao no Hako","title":"Saraba","artist":"Macaroni Empitsu","reference":"https://naedist.animemusicquiz.com/ilgt3u.webm"},{"id":26,"anime":"Night of the Living Cat","title":"Matatabi","artist":"WANIMA","reference":"https://naedist.animemusicquiz.com/dl4o4q0pqwkzjt7p.webm"},{"id":27,"anime":"Arifureta Shokugyou de Sekai Saikyou 2nd Season","title":"Daylight","artist":"MindaRyn","reference":"https://naedist.animemusicquiz.com/6oghqb.webm"},{"id":28,"anime":"Ashita no Arika","title":"Call me","artist":"Novelbright","reference":"https://naedist.animemusicquiz.com/tmow5paftg3ksv9o.webm"},{"id":29,"anime":"Saikyou no Ousama, Nidome no Jinsei wa Nani wo Suru?","title":"KINGSBLOOD","artist":"KALA","reference":"https://naedist.animemusicquiz.com/ok08ez.webm"},{"id":30,"anime":"Demons' Crest","title":"Shinka","artist":"Ado","reference":"https://naedist.animemusicquiz.com/12fs7d.webm"},{"id":31,"anime":"MF Ghost 2nd Season","title":"Side U (Prod. AmPm)","artist":"Himika Akaneya","reference":"https://naedist.animemusicquiz.com/foinxn.webm"},{"id":32,"anime":"Higeki no Genkyou to Naru Saikyou Gedou Last Boss Joou wa Tami no Tame ni Tsukushimasu. Season 2","title":"Ego","artist":"RETRORIRON","reference":"https://naedist.animemusicquiz.com/bw2tgz.webm"},{"id":33,"anime":"Boruto: Naruto Next Generations","title":"Twilight Fuzz","artist":"THIS IS JAPAN","reference":"https://naedist.animemusicquiz.com/7tawa3.webm"},{"id":34,"anime":"Tsurune: Tsunagari no Issha","title":"℃","artist":"Luck Life","reference":"https://naedist.animemusicquiz.com/4iz8ci.webm"},{"id":35,"anime":"Migi to Dali","title":"Skyline","artist":"Nulbarich","reference":"https://naedist.animemusicquiz.com/pf18b0.webm"},{"id":36,"anime":"Night of the Living Cat","title":"CAT CITY","artist":"THE YELLOW MONKEY","reference":"https://naedist.animemusicquiz.com/6v1wd7389oumv5o3.webm"},{"id":37,"anime":"Kusuriya no Hitorigoto 2nd Season","title":"Hitorigoto","artist":"Omoinotake","reference":"https://naedist.animemusicquiz.com/0ak0j9at42y7q2ib.webm"},{"id":38,"anime":"Mix: Meisei Story - Nidome no Natsu, Sora no Mukou e","title":"Amaryllis","artist":"BLUE ENCOUNT","reference":"https://naedist.animemusicquiz.com/869p5o.webm"},{"id":39,"anime":"Bastard!! Ankoku no Hakaishin: Jigoku no Chinkonka-hen","title":"Disappear","artist":"Tielle","reference":"https://naedist.animemusicquiz.com/g0hor5.webm"},{"id":40,"anime":"Chi.: Chikyuu no Undou ni Tsuite","title":"Kaijuu","artist":"Sakanaction","reference":"https://naedist.animemusicquiz.com/yk1mel.webm"},{"id":41,"anime":"Bartender: Kami no Glass","title":"Stardust Memory","artist":"Takaya Kawasaki","reference":"https://naedist.animemusicquiz.com/jgg56d.webm"},{"id":42,"anime":"Paradox Live The Animation","title":"Every Day Every Night","artist":"BURAIKAN","reference":"https://naedist.animemusicquiz.com/mldcxq.webm"},{"id":43,"anime":"Gunjou no Fanfare","title":"OUTSIDERS","artist":"SawanoHiroyuki[nZk]:Junki Kono & Sho Yonashiro (JO1)","reference":"https://naedist.animemusicquiz.com/iao4ky.webm"},{"id":44,"anime":"Chainsaw Man","title":"CHAINSAW BLOOD","artist":"Vaundy","reference":"https://naedist.animemusicquiz.com/p9bkcr.webm"},{"id":45,"anime":"Raise wa Tanin ga Ii","title":"UNDER and OVER","artist":"THE ORAL CIGARETTES","reference":"https://naedist.animemusicquiz.com/tub18f.webm"},{"id":46,"anime":"Katainaka no Ossan, Kensei ni Naru II","title":"Mikansei","artist":"BLUE ENCOUNT","reference":"https://naedist.animemusicquiz.com/htzrmt.webm"},{"id":47,"anime":"Shingeki no Kyojin: The Final Season Part 2","title":"Akuma no Ko","artist":"Ai Higuchi","reference":"https://naedist.animemusicquiz.com/fwrifz.webm"},{"id":48,"anime":"Black Torch","title":"FREEZE ME UP","artist":"SiM","reference":"https://naedist.animemusicquiz.com/w7zlfg.webm"},{"id":49,"anime":"Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka IV","title":"Guide","artist":"Saori Hayami","reference":"https://naedist.animemusicquiz.com/bs28ml.webm"},{"id":50,"anime":"Hana-Doll*: Reinterpretation of Flowering","title":"Fall leaves after leaves fall","artist":"Anthos","reference":"https://naedist.animemusicquiz.com/4ynckb.webm"},{"id":51,"anime":"Boku no Hero Academia 7th Season","title":"Rokutousei","artist":"ZARAME","reference":"https://naedist.animemusicquiz.com/ewglme.webm"},{"id":52,"anime":"Kankin Kuiki Level X","title":"LUCID DREAM","artist":"SG","reference":"https://naedist.animemusicquiz.com/iuje19.webm"},{"id":53,"anime":"Ishura 2nd Season","title":"True Peak","artist":"Mayu Maeshima","reference":"https://naedist.animemusicquiz.com/40hopr.webm"},{"id":54,"anime":"Kami no Tou: Ouji no Kikan","title":"RISE UP","artist":"NiziU","reference":"https://naedist.animemusicquiz.com/cqn9rf.webm"},{"id":55,"anime":"Ao no Orchestra","title":"Cantabile","artist":"Novelbright","reference":"https://naedist.animemusicquiz.com/8276hn.webm"},{"id":56,"anime":"Kyuujitsu no Warumono-san","title":"Kyuusoku Juuden","artist":"GLASGOW","reference":"https://naedist.animemusicquiz.com/16060g.webm"},{"id":57,"anime":"Kengan Ashura 2nd Season","title":"Shambles","artist":"BAND-MAID","reference":"https://naedist.animemusicquiz.com/zbxu2g.webm"},{"id":58,"anime":"Gegege no Kitarou","title":"Gegege no Kitarou","artist":"Ado","reference":"https://naedist.animemusicquiz.com/t2zarhmwsy7jpyfj.webm"},{"id":59,"anime":"Kaguya-sama wa Kokurasetai: Ultra Romantic","title":"GIRI GIRI","artist":"Masayuki Suzuki feat. Suu","reference":"https://naedist.animemusicquiz.com/k12eg9.webm"},{"id":60,"anime":"Hoshi no Samidare","title":"Gyoukou","artist":"Half time Old","reference":"https://naedist.animemusicquiz.com/3nhoxz.webm"},{"id":61,"anime":"Vampire Dormitory","title":"Sugar Blood Kiss","artist":"FANTASTICS","reference":"https://naedist.animemusicquiz.com/fmjz9m.webm"},{"id":62,"anime":"Kusuriya no Hitorigoto","title":"Hana ni Natte","artist":"Ryokuoushoku Shakai","reference":"https://naedist.animemusicquiz.com/7ofd1i.webm"},{"id":63,"anime":"Shinmai Ossan Boukensha, Saikyou Party ni Shinu Hodo Kitaerarete Muteki ni Naru","title":"Sagashimono","artist":"Chiai Fujikawa","reference":"https://naedist.animemusicquiz.com/aazmsm.webm"},{"id":64,"anime":"Tondemo Skill de Isekai Hourou Meshi 2","title":"yummy goodday","artist":"CENT (CENTChiHiRO CHiTTiii)","reference":"https://naedist.animemusicquiz.com/c6lzgm8s9snmd3l7.webm"},{"id":65,"anime":"Nozomanu Fushi no Boukensha","title":"Keep Your Fire Burning","artist":"Mao Abe","reference":"https://naedist.animemusicquiz.com/2052w0.webm"},{"id":66,"anime":"Boku no Hero Academia 6th Season","title":"Bokura no","artist":"Eve","reference":"https://naedist.animemusicquiz.com/v0lw02.webm"},{"id":67,"anime":"Yuuki Bakuhatsu Bang Bravern","title":"Souen no Shouzou","artist":"Ryouta Suzuki & Youhei Azakami","reference":"https://naedist.animemusicquiz.com/6np1yc.webm"},{"id":68,"anime":"Bastard!! Ankoku no Hakaishin (2022)","title":"Blessless","artist":"Tielle","reference":"https://naedist.animemusicquiz.com/f6ppie.webm"},{"id":69,"anime":"Flaglia: Natsuyasumi no Monogatari","title":"Here is","artist":"THE BOYZ","reference":"https://naedist.animemusicquiz.com/evp2xnjh6ums1bsu.webm"},{"id":70,"anime":"Tenmaku no Jaadugar","title":"Stella","artist":"SEKAI NO OWARI","reference":"https://naedist.animemusicquiz.com/i4kqhx.webm"},{"id":71,"anime":"Sabi-iro no Armor: Reimei","title":"Tie and Tie","artist":"FANTASTICS from EXILE TRIBE","reference":"https://naedist.animemusicquiz.com/h6ta9h.webm"},{"id":72,"anime":"IDOLiSH7 Third Beat! Part 2","title":"IMPERIAL CHAIN","artist":"ŹOOĻ","reference":"https://naedist.animemusicquiz.com/dstjgj.webm"},{"id":73,"anime":"Nige Jouzu no Wakagimi","title":"Plan A","artist":"DISH//","reference":"https://naedist.animemusicquiz.com/oy5ztf.webm"},{"id":74,"anime":"Bleach: Sennen Kessen-hen - Kashin-tan","title":"Rasen","artist":"9Lana","reference":"https://naedist.animemusicquiz.com/s2mk6z.webm"},{"id":75,"anime":"NieR:Automata Ver1.1a Part 2","title":"Black Box","artist":"LiSA","reference":"https://naedist.animemusicquiz.com/mrie4l.webm"},{"id":76,"anime":"Shuumatsu no Walküre II","title":"Inori","artist":"Masatoshi Ono","reference":"https://naedist.animemusicquiz.com/c0sort.webm"},{"id":77,"anime":"Mashin Souzouden Wataru","title":"Pocket","artist":"FANTASTICS","reference":"https://naedist.animemusicquiz.com/54nf2t.webm"},{"id":78,"anime":"Mayonaka Heart Tune","title":"Koe no Kiseki","artist":"Soala","reference":"https://naedist.animemusicquiz.com/g0eo98j6zi7cvkg9.webm"},{"id":79,"anime":"Ninja Kamui","title":"Vengeance","artist":"coldrain","reference":"https://naedist.animemusicquiz.com/4nbco5.webm"},{"id":80,"anime":"Yomi no Tsugai","title":"Tobu Toki","artist":"Vaundy","reference":"https://naedist.animemusicquiz.com/1ul0f3.webm"},{"id":81,"anime":"Unnamed Memory","title":"Yobigoe","artist":"Tei","reference":"https://naedist.animemusicquiz.com/5i6iz4.webm"},{"id":82,"anime":"Bungou Stray Dogs 5th Season","title":"Kiseki","artist":"Luck Life","reference":"https://naedist.animemusicquiz.com/s4k5l8.webm"},{"id":83,"anime":"Ousama Ranking: Yuuki no Takarabako","title":"Ate mo Naku","artist":"Aimer","reference":"https://naedist.animemusicquiz.com/pafzxs.webm"},{"id":84,"anime":"High School! Kimengumi (2026)","title":"Suteki!!","artist":"Rikon Densetsu","reference":"https://naedist.animemusicquiz.com/v0lxy7ann441y8b1.webm"},{"id":85,"anime":"Ultraman Season 2","title":"3","artist":"NOILION","reference":"https://naedist.animemusicquiz.com/pxkkdy.webm"},{"id":86,"anime":"Tsuihou sareta Tensei Juukishi wa Game Chishiki de Musou Suru","title":"Awake","artist":"SPYAIR","reference":"https://naedist.animemusicquiz.com/pjryzf.webm"},{"id":87,"anime":"Baki-Dou","title":"Furuboko","artist":"WANIMA","reference":"https://naedist.animemusicquiz.com/dz5gwepsgy0zks8e.webm"},{"id":88,"anime":"Dosanko Gal wa Namara Menkoi","title":"Wayawayawaa!","artist":"Asaka","reference":"https://naedist.animemusicquiz.com/l0x6jm.webm"},{"id":89,"anime":"Bungou Stray Dogs 4th Season","title":"Shirushi","artist":"Luck Life","reference":"https://naedist.animemusicquiz.com/y7pswb.webm"},{"id":90,"anime":"Ousama Ranking","title":"Hadaka no Yuusha","artist":"Vaundy","reference":"https://naedist.animemusicquiz.com/4j6rpg.webm"},{"id":91,"anime":"Mob Psycho 100 III","title":"Exist","artist":"MOB CHOIR","reference":"https://naedist.animemusicquiz.com/hk723v.webm"},{"id":92,"anime":"Ganglion","title":"Tsumuji","artist":"EXILE TAKAHIRO","reference":"https://naedist.animemusicquiz.com/xitnqrz8fmbkh7hn.webm"},{"id":93,"anime":"Chainsaw Man","title":"Deep down","artist":"Aimer","reference":"https://naedist.animemusicquiz.com/3vl9do.webm"},{"id":94,"anime":"Ore dake Level Up na Ken (Solo Leveling)","title":"DARK ARIA","artist":"XAI","reference":"https://naedist.animemusicquiz.com/cpkzl6.webm"},{"id":95,"anime":"Zom 100: Zombie ni Naru made ni Shitai 100 no Koto","title":"Happiness of the Dead","artist":"Shiyui","reference":"https://naedist.animemusicquiz.com/q2aect.webm"},{"id":96,"anime":"Mononogatari 2nd Season","title":"Ta ga Tame","artist":"MEGATERA ZERO","reference":"https://naedist.animemusicquiz.com/oz2pmw.webm"},{"id":97,"anime":"Medalist 2nd Season","title":"Cold Night","artist":"HANA","reference":"https://naedist.animemusicquiz.com/jfrdbmchbjkzus0c.webm"},{"id":98,"anime":"Estab-Life: Great Escape","title":"0","artist":"GOOD ON THE REEL","reference":"https://naedist.animemusicquiz.com/uk5zy2.webm"},{"id":99,"anime":"Beyblade X","title":"Fearless","artist":"&TEAM","reference":"https://naedist.animemusicquiz.com/pdiei6.webm"},{"id":100,"anime":"Heika Watashi wo Wasurete Kudasai","title":"Melting White","artist":"Kodai Matsuura","reference":"https://naedist.animemusicquiz.com/f9edtveujekxaoz3.webm"},{"id":101,"anime":"Toaru Anbu no Item","title":"Ghost Sequence","artist":"East Of Eden","reference":"https://naedist.animemusicquiz.com/8nrbzk.webm"},{"id":102,"anime":"Arknights: Reimei Zensou","title":"Alive","artist":"ReoNa","reference":"https://naedist.animemusicquiz.com/e50t9t.webm"},{"id":103,"anime":"Jishou Akuyaku Reijou na Konyakusha no Kansatsu Kiroku.","title":"Magic","artist":"RLOEVO","reference":"https://naedist.animemusicquiz.com/791su7.webm"},{"id":104,"anime":"Witch Watch","title":"Tsuki to Watashi no Kakurenbo","artist":"yutori","reference":"https://naedist.animemusicquiz.com/z7kvsi6ow72k0tk7.webm"},{"id":105,"anime":"Vanitas no Karte Part 2","title":"Your Name","artist":"Little Glee Monster","reference":"https://naedist.animemusicquiz.com/nyej0e.webm"},{"id":106,"anime":"Mushoku Tensei II: Isekai Ittara Honki Dasu","title":"spiral","artist":"LONGMAN","reference":"https://naedist.animemusicquiz.com/l9yn0w.webm"},{"id":107,"anime":"Tokyo 24-ku","title":"Find You","artist":"Survive Said The Prophet","reference":"https://naedist.animemusicquiz.com/bnpod7.webm"},{"id":108,"anime":"Bleach: Sennen Kessen-hen","title":"Rapport","artist":"Tatsuya Kitani","reference":"https://naedist.animemusicquiz.com/wl9smt.webm"},{"id":109,"anime":"Tasogare Out Focus","title":"Crank Up","artist":"Ikusaburo Yamazaki","reference":"https://naedist.animemusicquiz.com/tux12l.webm"},{"id":110,"anime":"Koukyuu no Karasu","title":"Natsu no Yuki","artist":"krage","reference":"https://naedist.animemusicquiz.com/3j3ifv.webm"},{"id":111,"anime":"Kimetsu no Yaiba: Katanakaji no Sato-hen","title":"Kizuna no Kiseki","artist":"MAN WITH A MISSION × milet","reference":"https://naedist.animemusicquiz.com/x3rmrw.webm"},{"id":112,"anime":"Aharen-san wa Hakarenai Season 2","title":"Twilight","artist":"shallm","reference":"https://naedist.animemusicquiz.com/9emj1x.webm"},{"id":113,"anime":"Ryman's Club","title":"The Warrior","artist":"Novelbright","reference":"https://naedist.animemusicquiz.com/fqj7f4.webm"},{"id":114,"anime":"Yowamushi Pedal: Limit Break","title":"Last Scene","artist":"Novelbright","reference":"https://naedist.animemusicquiz.com/beas1a.webm"},{"id":115,"anime":"Jigoku Sensei Nube (2025)","title":"POWER -Akuryou Taisan-","artist":"-Shintenchi Kaibyaku Shudan- Zigzag","reference":"https://naedist.animemusicquiz.com/dv8f29ht2vom1src.webm"},{"id":116,"anime":"Kaijuu 8-gou","title":"Nobody","artist":"OneRepublic","reference":"https://naedist.animemusicquiz.com/n38jlx.webm"},{"id":117,"anime":"Rurouni Kenshin: Meiji Kenkaku Romantan (2023)","title":"Sonzai Shoumei","artist":"KID PHENOMENON","reference":"https://naedist.animemusicquiz.com/qgivy5.webm"},{"id":118,"anime":"Hokuto no Ken: Fist of the North Star (2026)","title":"Ai o Torimodose!!","artist":"Toshl","reference":"https://naedist.animemusicquiz.com/yxvl8j.webm"},{"id":119,"anime":"Fairy Tail: 100-nen Quest","title":"ties","artist":"Emi Noda","reference":"https://naedist.animemusicquiz.com/d893tm.webm"},{"id":120,"anime":"Tensei shitara Ken Deshita II","title":"DREAM OF BUTTERFLY","artist":"FZMZ","reference":"https://naedist.animemusicquiz.com/hgi92o.webm"},{"id":121,"anime":"Saikyou no Ousama, Nidome no Jinsei wa Nani wo Suru? 2nd Season","title":"Sayonara ja Nai Hou ga Ii","artist":"SIX LOUNGE","reference":"https://naedist.animemusicquiz.com/w7qalp.webm"},{"id":122,"anime":"Meitantei Conan","title":"Shooting star","artist":"WANDS","reference":"https://naedist.animemusicquiz.com/ph7qm0.webm"},{"id":123,"anime":"Dragon Quest: Dai no Daibouken (2020)","title":"Tobutori wa","artist":"Mitei no Hanashi","reference":"https://naedist.animemusicquiz.com/7t73k0.webm"},{"id":124,"anime":"High Card Season 2","title":"Hakuchuumu","artist":"Raon","reference":"https://naedist.animemusicquiz.com/t1eixu.webm"},{"id":125,"anime":"Dragon Ball Super: Beerus","title":"Onogami","artist":"MEGATERA ZERO","reference":"https://naedist.animemusicquiz.com/ftpctn.webm"},{"id":126,"anime":"Iwamoto-senpai no Suisen","title":"Koko ni Iru","artist":"WOLF HOWL HARMONY","reference":"https://naedist.animemusicquiz.com/n5dpge.webm"},{"id":127,"anime":"Ao no Hako","title":"Contrast","artist":"TOMOO","reference":"https://naedist.animemusicquiz.com/qmcqk3.webm"},{"id":128,"anime":"Overtake!","title":"Tailwind","artist":"Kanae","reference":"https://naedist.animemusicquiz.com/ygnn8m.webm"},{"id":129,"anime":"Cat's Eye (2025)","title":"CAT'S EYE","artist":"Ado","reference":"https://naedist.animemusicquiz.com/li8kirvmjw9dii19.webm"},{"id":130,"anime":"Yuusha Party o Oidasareta Kiyou Binbou","title":"sukuu","artist":"Nowlu","reference":"https://naedist.animemusicquiz.com/6sq1mblbv1hwnvu3.webm"},{"id":131,"anime":"Kyoukai Senki Part 2","title":"pARTs","artist":"Natumi.","reference":"https://naedist.animemusicquiz.com/60lu1j.webm"},{"id":132,"anime":"Tenkan Shifuku Ni","title":"Omokage","artist":"SID","reference":"https://naedist.animemusicquiz.com/6p22lj0m0fp92h44.webm"},{"id":133,"anime":"The World Is Dancing","title":"Shuushou","artist":"Macaroni Empitsu","reference":"https://naedist.animemusicquiz.com/4f2sk1.webm"},{"id":134,"anime":"Douse, Koishite Shimaunda.","title":"Negaigoto","artist":"Marcy","reference":"https://naedist.animemusicquiz.com/20vgsx.webm"},{"id":135,"anime":"Clevatess II: Majuu no Ou to Itsuwari no Yuusha Denshou","title":"Foreshadow","artist":"Mayu Maeshima","reference":"https://naedist.animemusicquiz.com/pco82b.webm"},{"id":136,"anime":"Tokyo 24-ku","title":"Papersky","artist":"Survive Said The Prophet","reference":"https://naedist.animemusicquiz.com/ddokb4.webm"},{"id":137,"anime":"One Piece: Gyojin Tou-hen (Special Edited Edition)","title":"Sailing","artist":"BE:FIRST","reference":"https://naedist.animemusicquiz.com/w6p3il.webm"},{"id":138,"anime":"Mashin Souzouden Wataru","title":"Sou","artist":"SANTA","reference":"https://naedist.animemusicquiz.com/ehxs66.webm"},{"id":139,"anime":"Clevatess: Majuu no Ou to Akago to Shikabane no Yuusha","title":"Ruler","artist":"Mayu Maeshima","reference":"https://naedist.animemusicquiz.com/5xj2ukxxc5rw2zwz.webm"},{"id":140,"anime":"Genjitsu no Yohane: Sunshine in the Mirror","title":"Far far away","artist":"Aika Kobayashi","reference":"https://naedist.animemusicquiz.com/pk5a9q.webm"},{"id":141,"anime":"#Compass 2.0: Sentou Setsuri Kaiseki System","title":"Heartache","artist":"Yuma Uchida","reference":"https://naedist.animemusicquiz.com/9tahp9.webm"},{"id":142,"anime":"Dr. Stone: Science Future Part 2","title":"no man's world","artist":"otoha","reference":"https://naedist.animemusicquiz.com/2tqk5lw5dttft573.webm"},{"id":143,"anime":"Akane-banashi","title":"Hitotarashi","artist":"Keisuke Kuwata","reference":"https://naedist.animemusicquiz.com/h6r7jl.webm"},{"id":144,"anime":"UniteUp!","title":"A.P.P.L.E.","artist":"JAXX/JAXX","reference":"https://naedist.animemusicquiz.com/3groq4.webm"},{"id":145,"anime":"Gaikotsu Kishi-sama, Tadaima Isekai e Odekake-chuu II","title":"Roman Kaidou, Osanpo-chuu","artist":"PelleK","reference":"https://naedist.animemusicquiz.com/6m1qed.webm"},{"id":146,"anime":"Koori no Jouheki","title":"Toumei","artist":"Novelbright","reference":"https://naedist.animemusicquiz.com/n43zsi.webm"},{"id":147,"anime":"Hametsu no Oukoku","title":"Prayer","artist":"Who-ya Extended","reference":"https://naedist.animemusicquiz.com/wpj3r6.webm"},{"id":148,"anime":"Arifureta Shokugyou de Sekai Saikyou Season 3","title":"The other story","artist":"DOBERMAN INFINITY","reference":"https://naedist.animemusicquiz.com/tecaea.webm"},{"id":149,"anime":"Meitantei Conan: Zero no Tea Time","title":"Find the truth","artist":"Rainy.","reference":"https://naedist.animemusicquiz.com/6fyn5t.webm"},{"id":150,"anime":"Bastard!! Ankoku no Hakaishin (2022)","title":"BLOODY POWER FAME","artist":"coldrain","reference":"https://naedist.animemusicquiz.com/77ly8n.webm"},{"id":151,"anime":"Sand Land: The Series","title":"Water Carrier","artist":"Kroi","reference":"https://naedist.animemusicquiz.com/sbmhrb.webm"},{"id":152,"anime":"Kingdom 5th Season","title":"Douka","artist":"DeNeel","reference":"https://naedist.animemusicquiz.com/8270dr.webm"},{"id":153,"anime":"Uchi no Shishou wa Shippo ga Nai","title":"Virginia","artist":"Hinano","reference":"https://naedist.animemusicquiz.com/fa3dou.webm"},{"id":154,"anime":"Shirobuta Kizoku desu ga Zense no Kioku ga Haeta node Hiyoko na Otouto Sodatemasu","title":"Mada Shiranai Story","artist":"Ms.OOJA","reference":"https://naedist.animemusicquiz.com/sg4y80.webm"},{"id":155,"anime":"Rekka Gyoushuu","title":"Koe no Kakera","artist":"Rei Yasuda","reference":"https://naedist.animemusicquiz.com/jumkn91zx8fv305c.webm"},{"id":156,"anime":"Tougen Anki","title":"Amidakuji","artist":"Chogakusei","reference":"https://naedist.animemusicquiz.com/faoz3kcr4owzmln1.webm"},{"id":157,"anime":"Tamon-kun Ima Docchi!?","title":"RAIN","artist":"F/ACE","reference":"https://naedist.animemusicquiz.com/vypl91gkei8xifmr.webm"},{"id":158,"anime":"Kusuriya no Hitorigoto","title":"Ai wa Kusuri","artist":"wacci","reference":"https://naedist.animemusicquiz.com/365auo.webm"},{"id":159,"anime":"Chiyu Mahou no Machigatta Tsukaikata","title":"Cure","artist":"waterweed","reference":"https://naedist.animemusicquiz.com/bfsvou.webm"},{"id":160,"anime":"Boku no Hero Academia 6th Season","title":"Kitakaze","artist":"SIX LOUNGE","reference":"https://naedist.animemusicquiz.com/zzoexh.webm"},{"id":161,"anime":"Tank Chair","title":"DALALA","artist":"SiM","reference":"https://naedist.animemusicquiz.com/41w9u3.webm"},{"id":162,"anime":"Chainsaw Man","title":"KICK BACK","artist":"Kenshi Yonezu","reference":"https://naedist.animemusicquiz.com/wx6gbd.webm"},{"id":163,"anime":"Mahouka Koukou no Rettousei 3rd Season","title":"Shouted Serenade","artist":"LiSA","reference":"https://naedist.animemusicquiz.com/t1q2yp.webm"},{"id":164,"anime":"Under Ninja","title":"Himitsu","artist":"KOTORI","reference":"https://naedist.animemusicquiz.com/v3yabb.webm"},{"id":165,"anime":"Jigokuraku","title":"Kamihitoe","artist":"Uru","reference":"https://naedist.animemusicquiz.com/316238.webm"},{"id":166,"anime":"Boku no Hero Academia 7th Season","title":"Ta ga Tame","artist":"TK from Ling tosite sigure","reference":"https://naedist.animemusicquiz.com/51upgw.webm"},{"id":167,"anime":"Tensei shitara Slime Datta Ken Season 4","title":"Katsubou","artist":"CiON","reference":"https://naedist.animemusicquiz.com/0haj3l.webm"},{"id":168,"anime":"Genjitsu Shugi Yuusha no Oukoku Saikenki Part 2","title":"LIGHTS","artist":"Aimi","reference":"https://naedist.animemusicquiz.com/qd1q3n.webm"},{"id":169,"anime":"Nippon Sangoku","title":"Chikai","artist":"Leina","reference":"https://naedist.animemusicquiz.com/6i12fx.webm"},{"id":170,"anime":"Oni no Hanayome","title":"Shinboshi","artist":"Ikusaburo Yamazaki","reference":"https://naedist.animemusicquiz.com/twtxsb.webm"},{"id":171,"anime":"Platinum End","title":"Last Straw","artist":"Kuhaku Gokko","reference":"https://naedist.animemusicquiz.com/kz6wij.webm"},{"id":172,"anime":"Buta no Liver wa Kanetsu Shiro","title":"Watashi ga Warau Wake wa","artist":"ASCA","reference":"https://naedist.animemusicquiz.com/b4x1zy.webm"},{"id":173,"anime":"Mato Seihei no Slave","title":"Yume no Ito","artist":"Akari Kito","reference":"https://naedist.animemusicquiz.com/ewjr8k.webm"},{"id":174,"anime":"Beyblade X","title":"Prove","artist":"ONE OK ROCK","reference":"https://naedist.animemusicquiz.com/jdwq2f.webm"},{"id":175,"anime":"Fuufu Ijou, Koibito Miman.","title":"Stuck on you","artist":"Nowlu","reference":"https://naedist.animemusicquiz.com/jn5ozo.webm"},{"id":176,"anime":"Isekai Yakkyoku","title":"Hakuu","artist":"Little Black Dress","reference":"https://naedist.animemusicquiz.com/av1egh.webm"},{"id":177,"anime":"Honey Lemon Soda","title":"Wonderful World","artist":"&TEAM","reference":"https://naedist.animemusicquiz.com/hd24uh.webm"},{"id":178,"anime":"Onimusha","title":"THE LONELIEST","artist":"Måneskin","reference":"https://naedist.animemusicquiz.com/bjqipk.webm"},{"id":179,"anime":"Bleach: Sennen Kessen-hen - Soukoku-tan","title":"Kotoba ni Sezutomo","artist":"SIX LOUNGE","reference":"https://naedist.animemusicquiz.com/x9ykqq.webm"},{"id":180,"anime":"Baki Hanma vs. Kengan Ashura","title":"Don't Stay","artist":"Lead","reference":"https://naedist.animemusicquiz.com/4eivbm.webm"},{"id":181,"anime":"Yu-Gi-Oh! Go Rush!!","title":"Cosmos","artist":"Taichi Mukai","reference":"https://naedist.animemusicquiz.com/9slawu.webm"},{"id":182,"anime":"Liar Game","title":"Asahi","artist":"Lucky Kilimanjaro","reference":"https://naedist.animemusicquiz.com/can8i1.webm"},{"id":183,"anime":"Hikuidori: Ushuu Boro Tobi-gumi","title":"Hamidashi Gomen","artist":"Porno Graffitti","reference":"https://naedist.animemusicquiz.com/1qzz1ek5qa0zc9j3.webm"},{"id":184,"anime":"Boku no Hero Academia: Final Season","title":"THE REVO","artist":"Porno Graffitti","reference":"https://naedist.animemusicquiz.com/pln6fj0nd61r2pnu.webm"},{"id":185,"anime":"Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka V","title":"Hydrate","artist":"sajou no hana","reference":"https://naedist.animemusicquiz.com/d5mxoq.webm"},{"id":186,"anime":"Watari-kun no ×× ga Houkai Sunzen","title":"Futaribun","artist":"shallm","reference":"https://naedist.animemusicquiz.com/tmymfibrw1kj60js.webm"},{"id":187,"anime":"Ao no Miburo","title":"Ao","artist":"SPYAIR","reference":"https://naedist.animemusicquiz.com/6js5yk.webm"},{"id":188,"anime":"Beyblade X","title":"Rise","artist":"TOMORROW X TOGETHER","reference":"https://naedist.animemusicquiz.com/rtgjw3.webm"},{"id":189,"anime":"Vinland Saga Season 2","title":"Without Love","artist":"LMYK","reference":"https://naedist.animemusicquiz.com/vjxgql.webm"},{"id":190,"anime":"Tokyo Revengers","title":"IGNITE","artist":"JO1","reference":"https://naedist.animemusicquiz.com/6urgb9.webm"},{"id":191,"anime":"Kuzu Akuyaku no Jiko Kyuusai System","title":"Shin Datte Ii","artist":"Centimillimental","reference":"https://naedist.animemusicquiz.com/qd7n6kkoiv82bbwz.webm"},{"id":192,"anime":"Hanma Baki: Son of Ogre 2nd Season","title":"WILDER","artist":"UPSTART feat. Hiro (MY FIRST STORY)","reference":"https://naedist.animemusicquiz.com/zlqlmp.webm"},{"id":193,"anime":"30-sai made Doutei dato Mahoutsukai ni Nareru Rashii","title":"Magical Love","artist":"Chiaki Kobayashi & Ryouta Suzuki","reference":"https://naedist.animemusicquiz.com/wrsfyk.webm"},{"id":194,"anime":"Ooi! Tonbo","title":"Habatake","artist":"Sacra e sole","reference":"https://naedist.animemusicquiz.com/rxt8ps.webm"},{"id":195,"anime":"Himekishi wa Barbaroi no Yome","title":"BEAUTIFUL","artist":"Mayu Maeshima","reference":"https://naedist.animemusicquiz.com/2cin7q.webm"},{"id":196,"anime":"Tonari no Youkai-san","title":"Iro no Naka","artist":"Aoi Kubo","reference":"https://naedist.animemusicquiz.com/j2mp9p.webm"},{"id":197,"anime":"Kingdom 4th Season","title":"ray","artist":"SUIREN","reference":"https://naedist.animemusicquiz.com/8w2kop.webm"},{"id":198,"anime":"Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e 4th Season: 2-nensei-hen 1-gakki","title":"MONSTER","artist":"Eir Aoi","reference":"https://naedist.animemusicquiz.com/3cf5gb.webm"},{"id":199,"anime":"Sai-Kyo-Oh! Zukan: The Ultimate Tournament","title":"ARE YOU READY? FIGHT!","artist":"Hayato Kagami","reference":"https://naedist.animemusicquiz.com/7pdnkl.webm"},{"id":200,"anime":"Kizu-darake Seijo yori Houfuku wo Komete","title":"Abyss","artist":"Nonpy","reference":"https://naedist.animemusicquiz.com/oohk3hcrrz9j9wnw.webm"},{"id":201,"anime":"BanG Dream! Ave Mujica","title":"KiLLKiSS","artist":"Ave Mujica","reference":"https://naedist.animemusicquiz.com/69iprb.webm"},{"id":202,"anime":"Hikaru ga Shinda Natsu","title":"Saikai","artist":"Vaundy","reference":"https://naedist.animemusicquiz.com/vyn2ng5tspz1rgqu.webm"},{"id":203,"anime":"Shingeki no Kyojin: The Final Season Part 2","title":"The Rumbling","artist":"SiM","reference":"https://naedist.animemusicquiz.com/sm619u.webm"},{"id":204,"anime":"Gunjou no Fanfare","title":"Move the soul","artist":"JO1","reference":"https://naedist.animemusicquiz.com/3erpl8.webm"},{"id":205,"anime":"Tokyo Revengers: Seiya Kessen-hen","title":"White Noise","artist":"Official HIGE DANdism","reference":"https://naedist.animemusicquiz.com/u07fyx.webm"},{"id":206,"anime":"Koroshi Ai","title":"Makoto Period","artist":"Aika Kobayashi","reference":"https://naedist.animemusicquiz.com/evbfq4.webm"},{"id":207,"anime":"Meitantei Conan","title":"Fun! Fun! Fun!","artist":"Leon Niihama","reference":"https://naedist.animemusicquiz.com/tfsai7.webm"},{"id":208,"anime":"Golden Kamuy: Final Chapter","title":"The Ballad","artist":"Ken Yokoyama","reference":"https://naedist.animemusicquiz.com/2aek8o6taxcixx38.webm"},{"id":209,"anime":"Girls Band Cry","title":"Dare ni mo Narenai Watashi dakara","artist":"TOGENASHI TOGEARI","reference":"https://naedist.animemusicquiz.com/tl2bnb.webm"},{"id":210,"anime":"Skip to Loafer","title":"Mellow","artist":"Keina Suda","reference":"https://naedist.animemusicquiz.com/ty5w1d.webm"},{"id":211,"anime":"Chainsaw Man","title":"Violence","artist":"Ziyoou-vachi","reference":"https://naedist.animemusicquiz.com/3gtv01.webm"},{"id":212,"anime":"Tempal: Item no Chikara","title":"SATISFY","artist":"Re:name","reference":"https://naedist.animemusicquiz.com/lchoh1.webm"},{"id":213,"anime":"Overlord IV","title":"HOLLOW HUNGER","artist":"OxT","reference":"https://naedist.animemusicquiz.com/x8dcov.webm"},{"id":214,"anime":"Kanpeki Sugite Kawaige ga Nai to Konyaku Haki Sareta Seijo wa Ringoku ni Urareru","title":"Sister","artist":"WON","reference":"https://naedist.animemusicquiz.com/6ikdhd.webm"},{"id":215,"anime":"Grendizer U","title":"Protect You","artist":"BAND-MAID","reference":"https://naedist.animemusicquiz.com/zi7z39.webm"},{"id":216,"anime":"Kaoru Hana wa Rin to Saku","title":"Manazashi wa Hikari","artist":"Tatsuya Kitani","reference":"https://naedist.animemusicquiz.com/1n91xr7aot9ptg39.webm"},{"id":217,"anime":"Hanazakari no Kimi-tachi e","title":"Hanataba","artist":"Omoinotake","reference":"https://naedist.animemusicquiz.com/cge7lx.webm"},{"id":218,"anime":"Meitantei Conan: Hannin no Hanzawa-san","title":"Tsukamaete, Konya.","artist":"Leon Niihama","reference":"https://naedist.animemusicquiz.com/9xpky9.webm"},{"id":219,"anime":"Class no Daikirai na Joshi to Kekkon Suru Koto ni Natta.","title":"Koibito Ijou, Suki Miman","artist":"=LOVE","reference":"https://naedist.animemusicquiz.com/jnt85g.webm"},{"id":220,"anime":"Tenkan Shifuku Ni","title":"Haru Omoi","artist":"krage","reference":"https://naedist.animemusicquiz.com/x19625ps0pdr4imv.webm"},{"id":221,"anime":"Rokudou no Onna-tachi","title":"Love Will Find A Way","artist":"THE RAMPAGE","reference":"https://naedist.animemusicquiz.com/8zeovl.webm"},{"id":222,"anime":"Boku no Hero Academia 7th Season","title":"Curtain Call","artist":"Yuuri","reference":"https://naedist.animemusicquiz.com/6kf5zk.webm"},{"id":223,"anime":"Ao no Exorcist: Yuki no Hate-hen","title":"Tsurara","artist":"Yobahi","reference":"https://naedist.animemusicquiz.com/4gdx3o.webm"},{"id":224,"anime":"Katainaka no Ossan, Kensei ni Naru","title":"HEROES","artist":"Takanori Nishikawa","reference":"https://naedist.animemusicquiz.com/q67zke.webm"},{"id":225,"anime":"Dark Moon: Tsuki no Saidan","title":"Fatal Trouble","artist":"ENHYPEN","reference":"https://naedist.animemusicquiz.com/o6f83ookc4hyxffv.webm"},{"id":226,"anime":"Dead Mount Death Play Part 2","title":"Hope","artist":"Yuma Uchida","reference":"https://naedist.animemusicquiz.com/95989j.webm"},{"id":227,"anime":"Ao no Hako","title":"Same Blue","artist":"Official HIGE DANdism","reference":"https://naedist.animemusicquiz.com/bjohut.webm"},{"id":228,"anime":"Hanazakari no Kimi-tachi e","title":"FLASHBULB","artist":"Omoinotake","reference":"https://naedist.animemusicquiz.com/t02cpg.webm"},{"id":229,"anime":"Dandelion","title":"Goron to Doron","artist":"Kocchi no Kento","reference":"https://naedist.animemusicquiz.com/lu59sl.webm"},{"id":230,"anime":"Chainsaw Man: Reze-hen","title":"IRIS OUT","artist":"Kenshi Yonezu","reference":"https://naedist.animemusicquiz.com/tjtqrk.webm"},{"id":231,"anime":"Ningen Fushin no Boukensha-tachi ga Sekai wo Sukuu You desu","title":"Glorious World","artist":"Shunichi Toki","reference":"https://naedist.animemusicquiz.com/90vwlb.webm"},{"id":232,"anime":"Sakamoto Days","title":"Hashire SAKAMOTO","artist":"Vaundy","reference":"https://naedist.animemusicquiz.com/zuchlg.webm"},{"id":233,"anime":"Dr. Stone: Science Future Part 2","title":"SUPERNOVA","artist":"KANA-BOON","reference":"https://naedist.animemusicquiz.com/0qxl3c30tyruzwu7.webm"},{"id":234,"anime":"Debu to Love to Ayamachi to!","title":"Watashi de Yokatta!!!","artist":"Yuma Uchida","reference":"https://naedist.animemusicquiz.com/m9603gu3a0czq5cy.webm"},{"id":235,"anime":"MF Ghost","title":"Stereo Sunset (Prod. AmPm)","artist":"Himika Akaneya","reference":"https://naedist.animemusicquiz.com/nccz1k.webm"},{"id":236,"anime":"Medalist","title":"BOW AND ARROW","artist":"Kenshi Yonezu","reference":"https://naedist.animemusicquiz.com/n0yfu8.webm"},{"id":237,"anime":"Witch Watch","title":"Bitter end","artist":"Who-ya Extended","reference":"https://naedist.animemusicquiz.com/nsk9pqgjq0h1ljbi.webm"},{"id":238,"anime":"Shangri-La Frontier 2nd Season","title":"Frontiers","artist":"Awich","reference":"https://naedist.animemusicquiz.com/vjh345.webm"},{"id":239,"anime":"Medalist","title":"Atashi no Dress","artist":"neguse.","reference":"https://naedist.animemusicquiz.com/oilu2t.webm"},{"id":240,"anime":"Fate/strange Fake","title":"BELONG","artist":"SawanoHiroyuki[nZk]:Yosh","reference":"https://naedist.animemusicquiz.com/c7w5du9frc4c39kg.webm"},{"id":241,"anime":"Kekkon Yubiwa Monogatari II","title":"Daybreak","artist":"Sizuk feat. AYAME","reference":"https://naedist.animemusicquiz.com/lw1aafegsfb4rii9.webm"},{"id":242,"anime":"Shin Samurai-den Yaiba","title":"BLADE","artist":"BLUE ENCOUNT","reference":"https://naedist.animemusicquiz.com/qo32bx.webm"},{"id":243,"anime":"Ansatsu Kyoushitsu 2nd Season (2025 Rebroadcast)","title":"Infinity karat","artist":"Urara Nanami","reference":"https://naedist.animemusicquiz.com/9w4d5rfx78enuv8j.webm"},{"id":244,"anime":"Kujima Utaeba Ie Hororo","title":"Komorebi-zaka","artist":"Galileo Galilei","reference":"https://naedist.animemusicquiz.com/kndkjk.webm"},{"id":245,"anime":"Nippon Sangoku","title":"Hidane","artist":"Tatsuya Kitani","reference":"https://naedist.animemusicquiz.com/2jtdsv.webm"},{"id":246,"anime":"Dandadan","title":"Otonoke","artist":"Creepy Nuts","reference":"https://naedist.animemusicquiz.com/1wk774.webm"},{"id":247,"anime":"The Marginal Service","title":"Salt & Sugar","artist":"Yuma Uchida","reference":"https://naedist.animemusicquiz.com/u7zmgb.webm"},{"id":248,"anime":"Kengan Ashura 2nd Season","title":"RED","artist":"SiM","reference":"https://naedist.animemusicquiz.com/gfmhot.webm"},{"id":249,"anime":"Yofukashi no Uta Season 2","title":"Mirage","artist":"Creepy Nuts","reference":"https://naedist.animemusicquiz.com/h2k2jhypffqxok6z.webm"},{"id":250,"anime":"Sousei no Aquarion: Myth of Emotions","title":"Kokuhaku","artist":"AKINO from bless4","reference":"https://naedist.animemusicquiz.com/uz27rw.webm"},{"id":251,"anime":"Sayonara Ryuusei, Konnichiwa Jinsei","title":"Kimi to Mita Keshiki","artist":"EverdreaM","reference":"https://naedist.animemusicquiz.com/lourj9.webm"},{"id":252,"anime":"Kaijuu 8-gou","title":"Abyss","artist":"YUNGBLUD","reference":"https://naedist.animemusicquiz.com/6woolu.webm"},{"id":253,"anime":"Arifureta Shokugyou de Sekai Saikyou Season 3","title":"Metamorphosis","artist":"iScream","reference":"https://naedist.animemusicquiz.com/pno2er.webm"},{"id":254,"anime":"Oshi no Ko Season 3","title":"TEST ME","artist":"CHANMINA","reference":"https://naedist.animemusicquiz.com/945isw7e0cmjtpg7.webm"},{"id":255,"anime":"Kami no Tou: Koubou-sen","title":"Falling Up","artist":"Stray Kids","reference":"https://naedist.animemusicquiz.com/1m10my.webm"},{"id":256,"anime":"Mairimashita! Iruma-kun Season 4","title":"Ichi Ni no San","artist":"Penthouse","reference":"https://naedist.animemusicquiz.com/09x61q.webm"}];
 const SONG_BY_ID=new Map(SONGS.map(s=>[s.id,s]));
 const KEY='pile256-paired-sorter-v1';
@@ -55,68 +436,89 @@ function valid(s){try{if(!s||!Number.isInteger(s.round)||s.round<1||s.round>8||!
   const ids=s.done?s.result:[...s.runs.flat(),...s.next.flat(),...s.l,...s.r,...s.merged];
   return ids.length===SONGS.length&&new Set(ids).size===SONGS.length&&ids.every(x=>SONG_BY_ID.has(x))&&(s.done||s.l.length&&s.r.length);
 }catch{return false;}}
+
 let state,previous=null;
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&valid(v.state)){state=v.state;if(valid(v.previous))previous=v.previous;}}catch{}
 if(!state)state=fresh();
+let active=false,video=true;
 const media=new Map();
-let toastTimer;
-function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3500);}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify({state,previous}));$('persist').textContent='Progress saves automatically on this device.';}catch{$('persist').textContent='Automatic saving is unavailable — download a backup.';}}
+let timer;
+function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3500);}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({state,previous}));$('hint').textContent='← / → to choose · Backspace to undo · Progress saves automatically.';}catch{$('hint').textContent='Automatic saving unavailable — save a backup in Settings.';}}
 function el(tag,cl,text){const e=document.createElement(tag);if(cl)e.className=cl;if(text!==undefined)e.textContent=text;return e;}
-function btn(text,action,cl){const b=el('button',cl,text);b.type='button';b.addEventListener('click',action);return b;}
-async function copyText(text){try{await navigator.clipboard.writeText(text);toast('Copied.');}catch{const x=el('textarea');x.value=text;document.body.appendChild(x);x.select();const ok=document.execCommand('copy');x.remove();toast(ok?'Copied.':'Copy unavailable.');}}
+function button(text,fn,cl){const b=el('button',cl,text);b.type='button';b.addEventListener('click',fn);return b;}
+async function copyText(text){try{await navigator.clipboard.writeText(text);toast('Copied to clipboard!');}catch{const field=el('textarea');field.value=text;document.body.append(field);field.select();const ok=document.execCommand('copy');field.remove();toast(ok?'Copied to clipboard!':'Copy unavailable.');}}
 function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function isVideo(f){return f.type.startsWith('video/')||/\.(webm|mp4|mkv|mov)$/i.test(f.name);}
-function addMedia(id,file){if(!file)return;const old=media.get(id);if(old)URL.revokeObjectURL(old.url);media.set(id,{file,url:URL.createObjectURL(file)});}
-function renderCard(s,index){
-  const card=el('div','card');const art=el('div','art');const f=media.get(s.id);
-  if(f){
-    const m=el(isVideo(f.file)?'video':'audio');m.controls=true;m.preload='metadata';m.playsInline=true;m.src=f.url;
-    m.addEventListener('play',()=>document.querySelectorAll('video,audio').forEach(other=>{if(other!==m)other.pause();}));
-    m.addEventListener('error',()=>toast('This local file is not playable in your browser.'));
-    if(m.tagName==='AUDIO'){const icon=el('div','music-icon','♫');art.append(icon);}art.append(m);
-  }else{
-    const empty=el('div','');empty.style.textAlign='center';empty.append(el('div','music-icon','♫'),el('div','music-hint','Attach a local audio or video file'));art.append(empty);
-  }
-  art.append(el('span','badge',index===0?'LEFT':'RIGHT'));card.append(art);
-  const detail=el('div','detail');detail.append(el('div','song',s.title),el('div','artist',s.artist),el('div','anime',s.anime));
-  const controls=el('div','media-actions');const input=el('input');input.type='file';input.accept=$('bulkFiles').accept;input.hidden=true;
-  input.addEventListener('change',()=>{if(input.files[0]){addMedia(s.id,input.files[0]);render();toast('Media attached.');}});
-  const attach=btn(f?'Replace media':'Attach media',()=>input.click());controls.append(attach,btn('Copy source reference',()=>copyText(s.reference)),input);
-  detail.append(controls,btn(index===0?'← Choose left':'Choose right →',()=>pick(index===0?'l':'r'),'primary choose'));card.append(detail);
-  return card;
+function attach(id,file){if(!file)return;const old=media.get(id);if(old)URL.revokeObjectURL(old.url);media.set(id,{file,url:URL.createObjectURL(file)});updateMediaCount();}
+function updateMediaCount(){$('mediaCount').textContent=media.size+' / '+SONGS.length+' files matched.';}
+function card(s,side){
+ const c=el('div','music-card');const frame=el('div','media-frame');const f=media.get(s.id);
+ if(f){
+   const m=el(video&&isVideo(f.file)?'video':'audio');m.controls=true;m.preload='metadata';m.playsInline=true;m.src=f.url;
+   m.addEventListener('play',()=>document.querySelectorAll('video,audio').forEach(other=>{if(other!==m)other.pause();}));
+   m.addEventListener('error',()=>toast('This local file is not playable in your browser.'));
+   frame.append(m);
+ }else{
+   const p=el('div','media-inner');p.append(el('div','media-icon','♫'),el('span','','Attach a local audio or video file'));frame.append(p);
+ }
+ const anime=el('div','anime',s.anime),name=el('div','song','"'+s.title+'" by '+s.artist);
+ const actions=el('div','media-actions');const picker=el('input');picker.type='file';picker.accept=$('bulkFiles').accept;picker.hidden=true;
+ picker.addEventListener('change',()=>{if(picker.files[0]){attach(s.id,picker.files[0]);render();toast('Media attached.');}});
+ actions.append(button(f?'Replace media':'Attach media',()=>picker.click()),button('Copy source reference',()=>copyText(s.reference)),picker);
+ const pickButton=button('PICK',()=>selectSong(side),'pick-button');pickButton.setAttribute('aria-label',side==='l'?'PICK left song':'PICK right song');
+ c.append(frame,anime,name,actions,pickButton);return c;
+}
+function menu(){
+ active=false;render();
+}
+function start(){
+ if(state.comparisons>0&&!confirm('Start again and replace your saved ranking?'))return;
+ state=fresh();previous=null;active=true;persist();render();
+}
+function selectSong(side){if(!active||state.done)return;previous=clone(state);choose(state,side);persist();render();}
+function undo(){if(!active||!previous)return;state=previous;previous=null;persist();render();}
+function setOption(v){video=v;$('videoOpt').classList.toggle('active',v);$('audioOpt').classList.toggle('active',!v);if(active&&!state.done)render();}
+function showSettings(){$('settingsModal').style.display='block';$('modalOverlay').style.display='block';updateMediaCount();}
+function closeSettings(){$('settingsModal').style.display='none';$('modalOverlay').style.display='none';}
+function resultTable(){
+ const rankById=new Map(state.result.map((id,i)=>[id,i+1]));
+ const wrap=el('div','table-container');const table=el('table');const thead=el('thead'),tr=el('tr');
+ ['ID','Anime','Song','Rank'].forEach(x=>tr.append(el('th','',x)));thead.append(tr);table.append(thead);
+ const tbody=el('tbody');[...SONGS].sort((a,b)=>a.id-b.id).forEach(s=>{const row=el('tr');[s.id,s.anime,'"'+s.title+'" by '+s.artist,rankById.get(s.id)].forEach(x=>row.append(el('td','',String(x))));tbody.append(row);});table.append(tbody);wrap.append(table);return wrap;
 }
 function render(){
-  $('undo').disabled=!previous;
-  $('mediaCount').textContent=media.size+' / '+SONGS.length+' files matched.';
-  const totalRounds=Math.ceil(Math.log2(SONGS.length));
-  const completed=state.next.reduce((s,a)=>s+a.length,0)+state.merged.length;
-  const pct=state.done?100:Math.floor(((state.round-1)+completed/SONGS.length)/totalRounds*100);
-  $('bar').style.width=pct+'%';document.querySelector('.track').setAttribute('aria-valuenow',pct);
-  $('stage').textContent=state.done?'Ranking complete':'Round '+state.round+' of '+totalRounds;
-  $('status').textContent=state.comparisons.toLocaleString()+' comparisons · '+pct+'% complete';
-  $('duel').replaceChildren();
-  $('duel').classList.toggle('hidden',state.done);$('sortControls').classList.toggle('hidden',state.done);$('mediaPanel').classList.toggle('hidden',state.done);$('results').classList.toggle('hidden',!state.done);
-  if(state.done){const rows=state.result.map((id,i)=>{const s=SONG_BY_ID.get(id);const tr=el('tr');[i+1,s.title,s.artist,s.anime].forEach(v=>tr.append(el('td','',String(v))));return tr;});$('rankRows').replaceChildren(...rows);}
-  else{$('duel').append(renderCard(SONG_BY_ID.get(state.l[0]),0),renderCard(SONG_BY_ID.get(state.r[0]),1));}
+ const done=active&&state.done;
+ $('start').hidden=active;$('load').hidden=active||state.comparisons===0;$('load').textContent=state.done?'Show Results':'Continue';
+ $('undo').hidden=!active||done;$('undo').disabled=!previous;$('menu').hidden=!active;
+ $('copyRanks').hidden=!done;$('copyResults').hidden=!done;$('csv').hidden=!done;
+ $('title').hidden=active&&!done;
+ $('title').textContent=done?'Make sure your sheet is sorted by ID before pasting!':state.comparisons===0?'Press "Start" to begin sorting.':state.done?'Press "Start" to begin sorting or "Show Results" to display your completed ranking.':'Press "Start" to begin sorting or "Continue" to resume where you left off.';
+ $('duel').replaceChildren();$('progress').hidden=!active;$('hint').hidden=!active||done;
+ if(!active)return;
+ if(done){$('duel').append(resultTable());}else{$('duel').append(card(SONG_BY_ID.get(state.l[0]),'l'),card(SONG_BY_ID.get(state.r[0]),'r'));}
+ const rounds=Math.ceil(Math.log2(SONGS.length));
+ const completed=state.next.reduce((sum,a)=>sum+a.length,0)+state.merged.length;
+ const pct=done?100:Math.floor(((state.round-1)+completed/SONGS.length)/rounds*100);
+ $('battle').textContent=done?'Completed! ('+state.comparisons+' battles)':'Battle no. '+(state.comparisons+1)+' · '+pct+'%';
+ $('progressBar').style.width=pct+'%';document.querySelector('.progress-container').setAttribute('aria-valuenow',pct);
 }
-function pick(side){if(state.done)return;previous=clone(state);choose(state,side);persist();render();}
-function undo(){if(!previous)return;state=previous;previous=null;persist();render();}
-$('undo').onclick=undo;
-$('reset').onclick=()=>{if(confirm('Start a new ranking? Your current ranking progress will be replaced.')){state=fresh();previous=null;persist();render();toast('New ranking started.');}};
+$('settings').onclick=showSettings;$('closeSettings').onclick=closeSettings;$('modalOverlay').onclick=closeSettings;
+$('start').onclick=start;$('load').onclick=()=>{active=true;render();};$('undo').onclick=undo;$('menu').onclick=menu;
+$('videoOpt').onclick=()=>setOption(true);$('audioOpt').onclick=()=>setOption(false);
 $('save').onclick=()=>download('pile-256-sorter-progress.json',JSON.stringify({version:1,state,previous},null,2),'application/json');
-$('load').onclick=()=>$('backupFile').click();
-$('backupFile').onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text());if(v.version!==1||!valid(v.state))throw Error();state=v.state;previous=valid(v.previous)?v.previous:null;persist();render();toast('Ranking backup loaded.');}catch{toast('Invalid backup file.');}e.target.value='';};
+$('loadBackup').onclick=()=>$('backupFile').click();
+$('backupFile').onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text());if(v.version!==1||!valid(v.state))throw Error();state=v.state;previous=valid(v.previous)?v.previous:null;active=true;closeSettings();persist();render();toast('Ranking backup loaded.');}catch{toast('Invalid backup file.');}e.target.value='';};
 $('bulk').onclick=()=>$('bulkFiles').click();
 const fileKey=x=>x.toLowerCase().replace(/\.[^.]+$/,'');
 const refs=new Map(SONGS.map(s=>[fileKey(s.reference.split('/').pop()),s.id]));
-$('bulkFiles').onchange=e=>{let matched=0;for(const file of e.target.files){const k=fileKey(file.name);const id=refs.get(k)||(/^(?:0*)\d+$/.test(k)?Number(k):0);if(SONG_BY_ID.has(id)){addMedia(id,file);matched++;}}render();toast(matched+' file'+(matched===1?'':'s')+' matched. Unmatched files can be attached individually.');e.target.value='';};
+$('bulkFiles').onchange=e=>{let matched=0;for(const file of e.target.files){const k=fileKey(file.name);const id=refs.get(k)||(/^(?:0*)\d+$/.test(k)?Number(k):0);if(SONG_BY_ID.has(id)){attach(id,file);matched++;}}updateMediaCount();if(active&&!state.done)render();toast(matched+' file'+(matched===1?'':'s')+' matched.');e.target.value='';};
+$('copyRanks').onclick=()=>{const rankById=new Map(state.result.map((id,i)=>[id,i+1]));copyText([...SONGS].sort((a,b)=>a.id-b.id).map(s=>rankById.get(s.id)).join('\n'));};
+$('copyResults').onclick=()=>copyText(state.result.map((id,i)=>{const s=SONG_BY_ID.get(id);return (i+1)+'. '+s.anime+' - "'+s.title+'" by '+s.artist;}).join('\n'));
 const csv=v=>'"'+String(v).replaceAll('"','""')+'"';
-function rankings(){return state.result.map((id,i)=>{const s=SONG_BY_ID.get(id);return [i+1,s.id,s.anime,s.title,s.artist,s.reference];});}
-$('download').onclick=()=>download('pile-256-anime-songs-ranking.csv','\ufeff'+[['Rank','ID','Anime Name','Song Name','Artist','Source Reference'],...rankings()].map(row=>row.map(csv).join(',')).join('\r\n'),'text/csv;charset=utf-8');
-$('copyRanks').onclick=()=>copyText(rankings().map(r=>r[0]+'. '+r[3]+' — '+r[4]+' ('+r[2]+')').join('\n'));
-document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||['INPUT','TEXTAREA','BUTTON','VIDEO','AUDIO','SELECT'].includes(e.target.tagName)||e.target.isContentEditable)return;if(e.key==='ArrowLeft'){e.preventDefault();pick('l');}else if(e.key==='ArrowRight'){e.preventDefault();pick('r');}else if(e.key==='Backspace'){e.preventDefault();undo();}});
-persist();render();
+$('csv').onclick=()=>{const list=state.result.map((id,i)=>{const s=SONG_BY_ID.get(id);return [i+1,id,s.anime,s.title,s.artist,s.reference]});download('pile-256-anime-songs-ranking.csv','\ufeff'+[['Rank','ID','Anime Name','Song Name','Artist','Source Reference'],...list].map(row=>row.map(csv).join(',')).join('\r\n'),'text/csv;charset=utf-8');};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('settingsModal').style.display==='block'){closeSettings();return;}if(!active||$('settingsModal').style.display==='block'||e.altKey||e.ctrlKey||e.metaKey||e.repeat||['INPUT','TEXTAREA','VIDEO','AUDIO','SELECT'].includes(e.target.tagName)||e.target.isContentEditable)return;if(e.key==='ArrowLeft'){e.preventDefault();selectSong('l');}else if(e.key==='ArrowRight'){e.preventDefault();selectSong('r');}else if(e.key==='Backspace'){e.preventDefault();undo();}});
+render();
 </script>
 </body>
 </html>
